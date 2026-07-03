@@ -1,0 +1,151 @@
+/* ============================================================
+   Summary screen styles — minimalist clinical, teal-primary.
+   Reuses tokens.css + shared .btn / .mono primitives.
+   ============================================================ */
+.ss-root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-y: auto;
+  padding: var(--s10) var(--s6);
+  background: var(--gray-50);
+}
+
+.ss-panel {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s8);
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--s10);
+}
+
+.ss-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s4);
+}
+.ss-title {
+  font-size: var(--text-2xl);
+  color: var(--teal-deeper);
+}
+.ss-sub {
+  margin-top: var(--s2);
+  color: var(--gray-500);
+  font-size: var(--text-sm);
+}
+
+.ss-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+.ss-label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--gray-700);
+}
+
+.ss-input,
+.ss-textarea {
+  font-family: var(--font);
+  font-size: var(--text-base);
+  color: var(--text);
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--r-md);
+  padding: var(--s3) var(--s4);
+  transition: border-color var(--dur-fast) var(--ease-std),
+    box-shadow var(--dur-fast) var(--ease-std);
+}
+.ss-textarea {
+  resize: vertical;
+  min-height: 8rem;
+  line-height: 1.5;
+}
+.ss-input:focus,
+.ss-textarea:focus,
+.ss-num:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px var(--teal-bg-mid);
+}
+
+.ss-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+.ss-h2 {
+  font-size: var(--text-lg);
+  color: var(--gray-800);
+}
+.ss-empty {
+  color: var(--gray-500);
+  font-size: var(--text-sm);
+}
+
+.ss-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--r-md);
+}
+.ss-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.ss-table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--gray-600);
+  background: var(--gray-50);
+  padding: var(--s3) var(--s4);
+  border-bottom: 1px solid var(--gray-200);
+  white-space: nowrap;
+}
+.ss-table td {
+  padding: var(--s3) var(--s4);
+  border-bottom: 1px solid var(--gray-100);
+  color: var(--text);
+  vertical-align: middle;
+}
+.ss-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.ss-table tbody tr:hover {
+  background: var(--teal-bg);
+}
+.ss-muted {
+  color: var(--gray-500);
+}
+.ss-n {
+  text-align: right;
+  width: 6.5rem;
+}
+
+.ss-num {
+  width: 5rem;
+  font-size: var(--text-sm);
+  text-align: right;
+  color: var(--text);
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--r-sm);
+  padding: var(--s1) var(--s2);
+}
+
+.ss-actions {
+  display: flex;
+  gap: var(--s3);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--gray-100);
+  padding-top: var(--s6);
+}

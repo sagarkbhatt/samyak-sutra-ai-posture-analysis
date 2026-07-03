@@ -1,0 +1,40 @@
+{
+  "name": "samyak-sutra-posture-analysis",
+  "version": "0.1.0",
+  "description": "Samyak Sutra — AI Posture Analysis (macOS tele-assessment tool)",
+  "main": "./out/main/index.js",
+  "author": "Samyak Sutra",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:assets": "node scripts/fetch-model.mjs && node scripts/copy-wasm.mjs",
+    "dev": "npm run copy:wasm && electron-vite dev",
+    "start": "electron-vite preview",
+    "build": "npm run prepare:assets && npm run typecheck && electron-vite build && electron-builder --mac",
+    "build:unpack": "npm run prepare:assets && electron-vite build && electron-builder --dir",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "fetch:model": "node scripts/fetch-model.mjs",
+    "copy:wasm": "node scripts/copy-wasm.mjs"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^0.10.14",
+    "electron-updater": "^6.3.9",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "electron-vite": "^2.3.0",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}

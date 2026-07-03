@@ -1,0 +1,116 @@
+/* Shell — header + panel/stage layout frame. */
+
+.shell {
+  display: grid;
+  grid-template-rows: var(--header-h) 1fr;
+  height: 100%;
+  background: var(--gray-50);
+}
+
+/* ---- Header ---- */
+.shell-header {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: 0 var(--s5);
+  height: var(--header-h);
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-200);
+  box-shadow: var(--shadow-xs);
+  z-index: 10;
+}
+.shell-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+.shell-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+  object-fit: contain;
+}
+.shell-title {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.shell-title-name {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--teal-deeper);
+}
+.shell-title-sub {
+  font-size: var(--text-xs);
+  color: var(--gray-500);
+}
+.shell-header-status {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+/* Live status pill uses chips from globals + a dot */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-full);
+  display: inline-block;
+  background: var(--gray-400);
+}
+.status-dot.is-live { background: var(--ok); }
+.status-dot.is-off { background: var(--gray-400); }
+.status-dot.is-warn { background: var(--cta); }
+
+/* ---- Body: panel + stage ---- */
+.shell-body {
+  display: grid;
+  grid-template-columns: var(--panel-w) 1fr;
+  min-height: 0;
+  overflow: hidden;
+}
+.shell-body.panel-right {
+  grid-template-columns: 1fr var(--panel-w);
+}
+.shell-body.no-panel {
+  grid-template-columns: 1fr;
+}
+
+.shell-panel {
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--white);
+  border-right: 1px solid var(--gray-200);
+  padding: var(--s5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+}
+.panel-right .shell-panel {
+  order: 2;
+  border-right: none;
+  border-left: 1px solid var(--gray-200);
+}
+.panel-right .shell-stage { order: 1; }
+
+.shell-stage {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(120% 120% at 50% 0%, var(--teal-bg) 0%, var(--gray-50) 60%);
+  padding: var(--s6);
+}
+
+/* Reusable panel section heading */
+.panel-section-title {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gray-500);
+  margin-bottom: var(--s3);
+}

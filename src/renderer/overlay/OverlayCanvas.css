@@ -1,0 +1,11 @@
+/* OverlayCanvas — a transparent canvas layered over the patient video.
+   It fills its positioned parent (the stage) and never intercepts input. */
+.ss-overlay-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* Skeleton draws itself; keep the element itself fully transparent. */
+  background: transparent;
+}

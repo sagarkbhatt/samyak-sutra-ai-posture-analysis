@@ -1,0 +1,73 @@
+/* App — top-level composition + permission gate + stage video. */
+
+/* ---- Permission gate (§12 first-run) ---- */
+.perm-gate {
+  width: 100%;
+  max-width: 520px;
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--s10);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s4);
+}
+.perm-gate h2 { font-size: var(--text-2xl); color: var(--teal-deeper); }
+.perm-gate p { color: var(--gray-600); font-size: var(--text-sm); line-height: 1.5; max-width: 42ch; }
+.perm-gate ol {
+  text-align: left;
+  color: var(--gray-700);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  margin: 0;
+  padding-left: var(--s5);
+}
+.perm-gate-actions { display: flex; gap: var(--s3); margin-top: var(--s2); }
+.perm-icon {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-full);
+  background: var(--teal-bg);
+  color: var(--teal);
+  font-size: var(--text-2xl);
+}
+
+/* ---- Stage: cropped live video + overlay mount ---- */
+.stage-live {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background: #000;
+}
+.stage-video {
+  display: block;
+  max-width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+}
+/* Crop framing indicator drawn over the (uncropped) source video. */
+.stage-crop-frame {
+  position: absolute;
+  border: 2px solid var(--teal);
+  box-shadow: 0 0 0 9999px rgba(15, 61, 61, 0.45);
+  pointer-events: none;
+}
+
+.stage-recrop {
+  position: absolute;
+  top: var(--s3);
+  right: var(--s3);
+  z-index: 6;
+}
+
+/* ---- Panel scaffolding ---- */
+.panel-block { display: flex; flex-direction: column; }
+.panel-divider { height: 1px; background: var(--gray-200); margin: var(--s1) 0; }

@@ -1,0 +1,230 @@
+{
+  "_note": "PLACEHOLDER data from PRD §9.2 (coverage matrix) & §9.3 (positioning). Final movement list = D2, target ROMs = D3. Joint landmark indices follow MediaPipe BlazePose (see PoseLandmark enum). Editable by clinical side; no code change needed.",
+  "movements": [
+    {
+      "id": "neck_flexion_extension",
+      "region": "neck",
+      "label": "Flexion / Extension",
+      "plane": "sagittal",
+      "requiredView": "side",
+      "sides": [],
+      "kind": "rom",
+      "instruction": "Please stand side-on to the camera, head and shoulders in frame, and slowly nod your head down then look up.",
+      "targetRom": [0, 60],
+      "reliability": "high",
+      "joints": { "center": { "vertex": 11, "a": 7, "b": 23 } }
+    },
+    {
+      "id": "neck_lateral_flexion",
+      "region": "neck",
+      "label": "Lateral flexion",
+      "plane": "frontal",
+      "requiredView": "front",
+      "sides": ["left", "right"],
+      "kind": "rom",
+      "instruction": "Please face the camera, head and shoulders in frame, and slowly tilt your ear toward your shoulder.",
+      "targetRom": [0, 45],
+      "reliability": "high",
+      "joints": {
+        "left": { "vertex": 11, "a": 7, "b": 23 },
+        "right": { "vertex": 12, "a": 8, "b": 24 }
+      }
+    },
+    {
+      "id": "neck_rotation",
+      "region": "neck",
+      "label": "Rotation",
+      "plane": "transverse",
+      "requiredView": "front",
+      "sides": ["left", "right"],
+      "kind": "rom",
+      "instruction": "Please face the camera and slowly turn your head to look over each shoulder.",
+      "targetRom": [0, 70],
+      "reliability": "medium",
+      "joints": {
+        "left": { "vertex": 0, "a": 7, "b": 8 },
+        "right": { "vertex": 0, "a": 8, "b": 7 }
+      }
+    },
+    {
+      "id": "neck_forward_head_cva",
+      "region": "neck",
+      "label": "Forward head (CVA, static)",
+      "plane": "sagittal",
+      "requiredView": "side",
+      "sides": [],
+      "kind": "posture",
+      "instruction": "Please stand side-on to the camera in your normal relaxed posture and hold still.",
+      "targetRom": [50, 60],
+      "reliability": "high",
+      "joints": { "center": { "vertex": 11, "a": 7, "b": 23 } }
+    },
+    {
+      "id": "shoulder_flexion",
+      "region": "shoulder",
+      "label": "Flexion",
+      "plane": "sagittal",
+      "requiredView": "side",
+      "sides": ["left", "right"],
+      "kind": "rom",
+      "instruction": "Please stand side-on, full upper body in frame, and raise your arm straight forward and up as far as comfortable.",
+      "targetRom": [0, 170],
+      "reliability": "high",
+      "joints": {
+        "left": { "vertex": 11, "a": 23, "b": 13 },
+        "right": { "vertex": 12, "a": 24, "b": 14 }
+      }
+    },
+    {
+      "id": "shoulder_abduction",
+      "region": "shoulder",
+      "label": "Abduction",
+      "plane": "frontal",
+      "requiredView": "front",
+      "sides": ["left", "right"],
+      "kind": "rom",
+      "instruction": "Please face the camera, full upper body in frame, and raise your arm out to the side and up.",
+      "targetRom": [0, 170],
+      "reliability": "high",
+      "joints": {
+        "left": { "vertex": 11, "a": 23, "b": 13 },
+        "right": { "vertex": 12, "a": 24, "b": 14 }
+      }
+    },
+    {
+      "id": "shoulder_extension",
+      "region": "shoulder",
+      "label": "Extension",
+      "plane": "sagittal",
+      "requiredView": "side",
+      "sides": ["left", "right"],
+      "kind": "rom",
+      "instruction": "Please stand side-on and move your straight arm backward as far as comfortable.",
+      "targetRom": [0, 50],
+      "reliability": "medium",
+      "joints": {
+        "left": { "vertex": 11, "a": 23, "b": 13 },
+        "right": { "vertex": 12, "a": 24, "b": 14 }
+      }
+    },
+    {
+      "id": "elbow_flexion_extension",
+      "region": "elbow",
+      "label": "Flexion / Extension",
+      "plane": "sagittal",
+      "requiredView": "side",
+      "sides": ["left", "right"],
+      "kind": "rom",
+      "instruction": "Please keep your upper arm still and bend then straighten your elbow.",
+      "targetRom": [0, 145],
+      "reliability": "high",
+      "joints": {
+        "left": { "vertex": 13, "a": 11, "b": 15 },
+        "right": { "vertex": 14, "a": 12, "b": 16 }
+      }
+    },
+    {
+      "id": "trunk_flexion",
+      "region": "trunk",
+      "label": "Flexion",
+      "plane": "sagittal",
+      "requiredView": "side",
+      "sides": [],
+      "kind": "rom",
+      "instruction": "Please stand side-on, full body in frame, and slowly bend forward from the waist.",
+      "targetRom": [0, 80],
+      "reliability": "medium",
+      "joints": { "center": { "vertex": 23, "a": 11, "b": 25 } }
+    },
+    {
+      "id": "trunk_lateral_flexion",
+      "region": "trunk",
+      "label": "Lateral flexion",
+      "plane": "frontal",
+      "requiredView": "front",
+      "sides": ["left", "right"],
+      "kind": "rom",
+      "instruction": "Please face the camera, full body in frame, and slide your hand down the side of your leg.",
+      "targetRom": [0, 35],
+      "reliability": "high",
+      "joints": {
+        "left": { "vertex": 23, "a": 11, "b": 25 },
+        "right": { "vertex": 24, "a": 12, "b": 26 }
+      }
+    },
+    {
+      "id": "hip_flexion",
+      "region": "hip",
+      "label": "Flexion",
+      "plane": "sagittal",
+      "requiredView": "side",
+      "sides": ["left", "right"],
+      "kind": "rom",
+      "instruction": "Please stand side-on, full body in frame, and lift your knee up toward your chest.",
+      "targetRom": [0, 120],
+      "reliability": "medium",
+      "joints": {
+        "left": { "vertex": 23, "a": 11, "b": 25 },
+        "right": { "vertex": 24, "a": 12, "b": 26 }
+      }
+    },
+    {
+      "id": "hip_abduction",
+      "region": "hip",
+      "label": "Abduction",
+      "plane": "frontal",
+      "requiredView": "front",
+      "sides": ["left", "right"],
+      "kind": "rom",
+      "instruction": "Please face the camera, full body in frame, and move your straight leg out to the side.",
+      "targetRom": [0, 45],
+      "reliability": "medium",
+      "joints": {
+        "left": { "vertex": 23, "a": 24, "b": 25 },
+        "right": { "vertex": 24, "a": 23, "b": 26 }
+      }
+    },
+    {
+      "id": "knee_flexion_extension",
+      "region": "knee",
+      "label": "Flexion / Extension",
+      "plane": "sagittal",
+      "requiredView": "side",
+      "sides": ["left", "right"],
+      "kind": "rom",
+      "instruction": "Please stand side-on, full body in frame, and bend then straighten your knee.",
+      "targetRom": [0, 135],
+      "reliability": "high",
+      "joints": {
+        "left": { "vertex": 25, "a": 23, "b": 27 },
+        "right": { "vertex": 26, "a": 24, "b": 28 }
+      }
+    },
+    {
+      "id": "posture_shoulder_level",
+      "region": "posture",
+      "label": "Shoulder level / tilt",
+      "plane": "frontal",
+      "requiredView": "front",
+      "sides": [],
+      "kind": "posture",
+      "instruction": "Please face the camera in your normal relaxed standing posture and hold still.",
+      "targetRom": [0, 0],
+      "reliability": "high",
+      "joints": { "center": { "vertex": 11, "a": 12, "b": 11 } }
+    },
+    {
+      "id": "posture_pelvic_tilt",
+      "region": "posture",
+      "label": "Pelvic tilt (rough)",
+      "plane": "sagittal",
+      "requiredView": "side",
+      "sides": [],
+      "kind": "posture",
+      "instruction": "Please stand side-on in your normal relaxed posture and hold still.",
+      "targetRom": [0, 0],
+      "reliability": "low",
+      "joints": { "center": { "vertex": 23, "a": 24, "b": 23 } }
+    }
+  ]
+}

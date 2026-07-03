@@ -1,0 +1,98 @@
+/* SourcePicker — grid of desktopCapturer sources. */
+
+.source-picker {
+  width: 100%;
+  max-width: 900px;
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--s8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.source-picker-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s4);
+}
+.source-picker-head h2 {
+  font-size: var(--text-xl);
+  color: var(--teal-deeper);
+}
+.source-picker-head p {
+  margin-top: var(--s1);
+  font-size: var(--text-sm);
+  color: var(--gray-500);
+}
+.source-picker-head .btn { margin-left: auto; }
+
+.source-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--s4);
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.source-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s2);
+  background: var(--gray-50);
+  border: 2px solid var(--gray-200);
+  border-radius: var(--r-md);
+  text-align: left;
+  transition: border-color var(--dur-fast) var(--ease-std),
+              box-shadow var(--dur-fast) var(--ease-std),
+              transform var(--dur-fast) var(--ease-std);
+}
+.source-card:hover:not(:disabled) {
+  border-color: var(--teal-light);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+.source-card:focus-visible {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px var(--teal-bg-mid);
+}
+.source-card.is-selected {
+  border-color: var(--teal);
+  box-shadow: var(--shadow-teal);
+}
+
+.source-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--r-sm);
+  background: var(--gray-200);
+}
+.source-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: 0 var(--s1);
+}
+.source-appicon { width: 16px; height: 16px; object-fit: contain; }
+.source-name {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--gray-800);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.source-empty {
+  padding: var(--s10);
+  text-align: center;
+  color: var(--gray-500);
+  font-size: var(--text-sm);
+}

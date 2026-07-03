@@ -1,0 +1,26 @@
+# ---- Dependencies ----
+node_modules/
+
+# ---- Build output ----
+out/
+dist/
+*.tsbuildinfo
+
+# ---- Generated / bundled assets (recreated by npm scripts) ----
+# MediaPipe WASM fileset — copied from node_modules by scripts/copy-wasm.mjs
+src/renderer/public/wasm/
+# Pose model — downloaded by scripts/fetch-model.mjs (~9 MB)
+resources/models/*.task
+
+# ---- Generated app icon (built from build/logo.png) ----
+build/icon.icns
+
+# ---- Editor / OS ----
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+*.log
+
+# ---- Env ----
+.env
+.env.local

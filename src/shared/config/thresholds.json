@@ -1,0 +1,9 @@
+{
+  "_note": "PLACEHOLDER thresholds from PRD §8.7. Final values = D3 (Dr. Shreya). Editable without code changes.",
+  "cvaForwardHeadDeg": 50,
+  "shoulderLevelDeg": 2,
+  "lateralNeckTiltDeg": 3,
+  "pelvicTiltDeg": 4,
+  "minVisibility": 0.5,
+  "viewToleranceDeg": 25
+}

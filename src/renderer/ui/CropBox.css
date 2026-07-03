@@ -1,0 +1,91 @@
+/* CropBox — draggable/resizable crop rectangle over the video. */
+
+.cropper {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background: #000;
+}
+.cropper-video {
+  display: block;
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+}
+
+/* Dim everything outside the crop selection. */
+.cropper-mask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: 0 0 0 9999px rgba(15, 61, 61, 0.5);
+  border: 2px solid var(--teal-light);
+  border-radius: var(--r-sm);
+}
+
+.crop-rect {
+  position: absolute;
+  cursor: move;
+  border: 2px solid var(--teal);
+  border-radius: var(--r-sm);
+  box-shadow: 0 0 0 9999px rgba(15, 61, 61, 0.5);
+  touch-action: none;
+}
+.crop-rect::before {
+  /* rule-of-thirds guides */
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, transparent 33.33%, rgba(240,253,249,0.35) 33.33%, rgba(240,253,249,0.35) 33.5%, transparent 33.5%),
+    linear-gradient(to right, transparent 66.66%, rgba(240,253,249,0.35) 66.66%, rgba(240,253,249,0.35) 66.83%, transparent 66.83%),
+    linear-gradient(to bottom, transparent 33.33%, rgba(240,253,249,0.35) 33.33%, rgba(240,253,249,0.35) 33.5%, transparent 33.5%),
+    linear-gradient(to bottom, transparent 66.66%, rgba(240,253,249,0.35) 66.66%, rgba(240,253,249,0.35) 66.83%, transparent 66.83%);
+}
+
+.crop-handle {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: var(--white);
+  border: 2px solid var(--teal);
+  border-radius: 3px;
+  box-shadow: var(--shadow-xs);
+}
+.crop-handle.nw { top: -7px; left: -7px; cursor: nwse-resize; }
+.crop-handle.ne { top: -7px; right: -7px; cursor: nesw-resize; }
+.crop-handle.sw { bottom: -7px; left: -7px; cursor: nesw-resize; }
+.crop-handle.se { bottom: -7px; right: -7px; cursor: nwse-resize; }
+
+.cropper-toolbar {
+  position: absolute;
+  left: 50%;
+  bottom: var(--s4);
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--s3);
+  padding: var(--s2) var(--s3);
+  background: var(--hud-bg);
+  border-radius: var(--r-full);
+  backdrop-filter: blur(6px);
+  z-index: 5;
+}
+.cropper-toolbar .btn { white-space: nowrap; }
+
+.cropper-hint {
+  position: absolute;
+  top: var(--s4);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px var(--s3);
+  background: var(--hud-bg);
+  color: var(--hud-fg);
+  border-radius: var(--r-full);
+  font-size: var(--text-xs);
+  z-index: 5;
+}

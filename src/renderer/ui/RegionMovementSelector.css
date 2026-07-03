@@ -1,0 +1,109 @@
+/* RegionMovementSelector — two-step Region -> Movement picker. */
+
+.rms { display: flex; flex-direction: column; gap: var(--s5); }
+
+.rms-group { display: flex; flex-direction: column; gap: var(--s2); }
+
+.rms-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.rms-chip {
+  padding: var(--s2) var(--s3);
+  border-radius: var(--r-full);
+  background: var(--gray-100);
+  color: var(--gray-700);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  border: 1.5px solid transparent;
+}
+.rms-chip:hover:not(:disabled) { background: var(--gray-200); }
+.rms-chip:focus-visible {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px var(--teal-bg-mid);
+}
+.rms-chip.is-active {
+  background: var(--teal-bg);
+  color: var(--teal-deeper);
+  border-color: var(--teal);
+}
+
+/* Movement list */
+.rms-movements {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+.rms-move {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s3);
+  border-radius: var(--r-md);
+  background: var(--gray-50);
+  border: 1.5px solid var(--gray-200);
+  text-align: left;
+}
+.rms-move:hover:not(:disabled) { border-color: var(--teal-light); }
+.rms-move:focus-visible {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px var(--teal-bg-mid);
+}
+.rms-move.is-active {
+  border-color: var(--teal);
+  background: var(--teal-bg);
+}
+.rms-move-label { font-size: var(--text-sm); font-weight: 600; color: var(--gray-800); }
+.rms-move-meta { margin-left: auto; display: flex; gap: var(--s1); align-items: center; }
+
+/* Segmented Left/Right/Bilateral control */
+.rms-seg {
+  display: inline-flex;
+  padding: 3px;
+  gap: 3px;
+  background: var(--gray-100);
+  border-radius: var(--r-md);
+}
+.rms-seg button {
+  padding: var(--s2) var(--s4);
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--gray-600);
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+.rms-seg button.is-active {
+  background: var(--white);
+  color: var(--teal-deeper);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Instruction banner (§9.3) */
+.rms-banner {
+  display: flex;
+  gap: var(--s3);
+  padding: var(--s4);
+  background: var(--teal-bg);
+  border: 1px solid var(--teal-bg-mid);
+  border-left: 4px solid var(--teal);
+  border-radius: var(--r-md);
+}
+.rms-banner-body { display: flex; flex-direction: column; gap: var(--s2); }
+.rms-banner-title {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--teal-dark);
+}
+.rms-banner-text { font-size: var(--text-sm); color: var(--teal-deeper); line-height: 1.4; }
+.rms-banner-view {
+  display: flex;
+  gap: var(--s2);
+  align-items: center;
+  font-size: var(--text-xs);
+  color: var(--gray-600);
+}

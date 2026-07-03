@@ -1,0 +1,29 @@
+appId: com.samyaksutra.postureanalysis
+productName: Samyak Sutra Posture Analysis
+directories:
+  buildResources: build
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!scripts/*'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!{.eslintrc,.prettierrc,tsconfig.json,tsconfig.*.json}'
+  - '!{README.md,PRD-posture-rom-tool.md}'
+extraResources:
+  - from: resources/models
+    to: models
+    filter:
+      - '**/*'
+mac:
+  category: public.app-category.medical
+  target:
+    - dmg
+    - zip
+  icon: build/icon.icns
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  extendInfo:
+    NSCameraUsageDescription: Not used. Frames are read only from screen capture.
+    NSScreenCaptureUsageDescription: Samyak Sutra captures the Zoho Meeting window to analyse patient posture. No video is recorded or stored.
+dmg:
+  artifactName: ${productName}-${version}.${ext}
