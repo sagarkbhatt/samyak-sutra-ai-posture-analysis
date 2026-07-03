@@ -141,6 +141,18 @@ function AppInner(): JSX.Element {
     setModelPath(new URL('models/pose_landmarker_full.task', document.baseURI).href)
   }, [])
 
+  // Track the stage area so the cropped tile can be sized to contain the crop.
+  useEffect(() => {
+    if (gate !== 'ready') return
+    const el = stageRef.current
+    if (!el) return
+    const measure = (): void => setStageDims({ w: el.clientWidth, h: el.clientHeight })
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [gate])
+
   /** Log the currently-tracked movement as an observation (dedup by
    *  region+side+movement is handled in the session store). */
   const logCurrent = useCallback(() => {
@@ -206,6 +218,14 @@ function AppInner(): JSX.Element {
     v.srcObject = stream
     v.muted = true
     void v.play().catch(() => undefined)
+    // Capture intrinsic dimensions (needed to size the crop tile). If metadata
+    // is already loaded (e.g. after HMR), read it now; else wait for the event.
+    const readDims = (): void => {
+      if (v.videoWidth > 0) setVideoDims({ w: v.videoWidth, h: v.videoHeight })
+    }
+    readDims()
+    v.addEventListener('loadedmetadata', readDims)
+    return () => v.removeEventListener('loadedmetadata', readDims)
   }, [gate, stream])
 
   // Run the capture -> pose -> analysis loop while on the ready stage.
@@ -326,9 +346,9 @@ function AppInner(): JSX.Element {
     // skeleton overlay land on the body. The viewport takes the crop's aspect
     // ratio; the video is scaled/translated (in %s of itself) so the crop region
     // fills the viewport, and the overlay draws in that same [0,1] space.
-    const cropStyle = cropDisplayStyle(crop, videoDims)
+    const cropStyle = cropDisplayStyle(crop, videoDims, stageDims)
     stage = (
-      <div className="stage-live">
+      <div className="stage-live" ref={stageRef}>
         <div className="stage-crop-viewport" style={cropStyle.viewport}>
           <video
             className="stage-video"
