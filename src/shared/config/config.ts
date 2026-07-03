@@ -53,5 +53,6 @@ export const REGION_LABELS: Record<Region, string> = {
   trunk: 'Trunk',
   hip: 'Hip',
   knee: 'Knee',
+  ankle: 'Ankle',
   posture: 'Posture'
 }

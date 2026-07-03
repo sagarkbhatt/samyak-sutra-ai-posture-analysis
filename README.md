@@ -110,15 +110,18 @@ launch the app shows a guided panel:
 ## Configuration (clinical tuning — no code changes)
 
 The supported movements and clinical thresholds are **externalised JSON**, so the clinical side
-can tune them without touching code:
+can tune them without touching code. The app ships with **standard clinical defaults** (AAOS/AMA
+ROM norms + common posture cut-offs) so it's usable end-to-end today:
 
-- [`src/shared/config/movements.json`](src/shared/config/movements.json) — the movement list
-  (region → movement → tracked joints, required plane, required view, positioning instruction,
-  target ROM, reliability). *Currently PRD §9.2 placeholders, pending **D2**.*
-- [`src/shared/config/thresholds.json`](src/shared/config/thresholds.json) — CVA cutoff, tilt /
-  shoulder-level cutoffs, min landmark visibility, view tolerance. *Placeholders, pending **D3**.*
+- [`src/shared/config/movements.json`](src/shared/config/movements.json) — **D2**: the movement
+  list (region → movement → tracked joints, plane, required view, positioning instruction, target
+  ROM, reliability). Covers neck, shoulder, elbow, trunk, hip, knee, ankle + a posture panel.
+- [`src/shared/config/thresholds.json`](src/shared/config/thresholds.json) — **D3**: CVA cutoff,
+  tilt / shoulder-level cutoffs, min landmark visibility, view tolerance.
 
-When D2/D3 land, edit these two files — no rebuild logic changes required.
+📖 **See [CONFIG.md](CONFIG.md)** for the full field reference, the MediaPipe landmark-index table,
+and step-by-step instructions for adding movements/regions and tuning thresholds. Editing these
+files needs no code changes — just restart (dev) or rebuild.
 
 ---
 

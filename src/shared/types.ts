@@ -119,7 +119,7 @@ export interface ReliabilityGate {
 
 /* ---------- Movement configuration (D2) ---------- */
 
-export type Region = 'neck' | 'shoulder' | 'elbow' | 'trunk' | 'hip' | 'knee' | 'posture'
+export type Region = 'neck' | 'shoulder' | 'elbow' | 'trunk' | 'hip' | 'knee' | 'ankle' | 'posture'
 export type Side = 'left' | 'right' | 'bilateral'
 
 /** A tracked joint expressed as the landmark triple whose angle is measured. */

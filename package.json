@@ -6,7 +6,6 @@
   "author": "Samyak Sutra",
   "license": "UNLICENSED",
   "private": true,
-  "type": "module",
   "scripts": {
     "prepare:assets": "node scripts/fetch-model.mjs && node scripts/copy-wasm.mjs",
     "dev": "npm run copy:wasm && electron-vite dev",

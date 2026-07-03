@@ -1,9 +1,15 @@
 {
-  "_note": "PLACEHOLDER thresholds from PRD §8.7. Final values = D3 (Dr. Shreya). Editable without code changes.",
+  "_note": "D3 clinical thresholds. Values below are common literature defaults — tune to your clinic's norms. See CONFIG.md. Restart (dev) or rebuild to apply.",
   "cvaForwardHeadDeg": 50,
+  "_cvaForwardHeadDeg": "Craniovertebral angle cutoff. Normal standing CVA is ~50-55 deg; a reading BELOW this flags forward head posture.",
   "shoulderLevelDeg": 2,
+  "_shoulderLevelDeg": "Shoulder line tilt from horizontal (deg). Asymmetry ABOVE this is flagged as an uneven shoulder level.",
   "lateralNeckTiltDeg": 3,
-  "pelvicTiltDeg": 4,
+  "_lateralNeckTiltDeg": "Head/ear line tilt from horizontal (deg). ABOVE this flags a resting lateral neck tilt.",
+  "pelvicTiltDeg": 5,
+  "_pelvicTiltDeg": "Hip-line deviation (deg). ABOVE this flags pelvic tilt. Low confidence from a single camera.",
   "minVisibility": 0.5,
-  "viewToleranceDeg": 25
+  "_minVisibility": "0..1 minimum MediaPipe landmark visibility required to trust a measurement. Raise for stricter gating, lower if readings drop out too easily.",
+  "viewToleranceDeg": 25,
+  "_viewToleranceDeg": "Facing-angle band (deg). <= this from front-on counts as 'front'; the mirror band counts as 'side'; between is 'angled' and readings needing a specific view are greyed out."
 }

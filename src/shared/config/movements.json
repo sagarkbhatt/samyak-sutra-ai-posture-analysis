@@ -1,5 +1,6 @@
 {
-  "_note": "PLACEHOLDER data from PRD §9.2 (coverage matrix) & §9.3 (positioning). Final movement list = D2, target ROMs = D3. Joint landmark indices follow MediaPipe BlazePose (see PoseLandmark enum). Editable by clinical side; no code change needed.",
+  "_note": "D2 movement list. targetRom values are standard clinical AAOS/AMA range-of-motion norms (degrees) used as comparison targets, NOT precision goniometry. Joint landmark indices follow MediaPipe BlazePose (see PoseLandmark enum in src/shared/types.ts). Fully editable by the clinical side — see CONFIG.md. Restart (dev) or rebuild the app to apply changes.",
+  "_targetRom_meaning": "[min, max] expected clinical ROM for the movement. Shown in the summary as 'Target min to max'. Adjust per your clinic's norms (D3-driven).",
   "movements": [
     {
       "id": "neck_flexion_extension",
@@ -9,7 +10,7 @@
       "requiredView": "side",
       "sides": [],
       "kind": "rom",
-      "instruction": "Please stand side-on to the camera, head and shoulders in frame, and slowly nod your head down then look up.",
+      "instruction": "Please stand side-on to the camera, head and shoulders in frame, and slowly nod your chin to your chest, then tilt your head back to look up.",
       "targetRom": [0, 60],
       "reliability": "high",
       "joints": { "center": { "vertex": 11, "a": 7, "b": 23 } }
@@ -22,7 +23,7 @@
       "requiredView": "front",
       "sides": ["left", "right"],
       "kind": "rom",
-      "instruction": "Please face the camera, head and shoulders in frame, and slowly tilt your ear toward your shoulder.",
+      "instruction": "Please face the camera, head and shoulders in frame, and slowly tilt your ear toward your shoulder without lifting the shoulder.",
       "targetRom": [0, 45],
       "reliability": "high",
       "joints": {
@@ -38,8 +39,8 @@
       "requiredView": "front",
       "sides": ["left", "right"],
       "kind": "rom",
-      "instruction": "Please face the camera and slowly turn your head to look over each shoulder.",
-      "targetRom": [0, 70],
+      "instruction": "Please face the camera and slowly turn your head to look over each shoulder, keeping it level.",
+      "targetRom": [0, 80],
       "reliability": "medium",
       "joints": {
         "left": { "vertex": 0, "a": 7, "b": 8 },
@@ -54,7 +55,7 @@
       "requiredView": "side",
       "sides": [],
       "kind": "posture",
-      "instruction": "Please stand side-on to the camera in your normal relaxed posture and hold still.",
+      "instruction": "Please stand side-on to the camera in your normal relaxed posture and hold still while I take the reading.",
       "targetRom": [50, 60],
       "reliability": "high",
       "joints": { "center": { "vertex": 11, "a": 7, "b": 23 } }
@@ -67,8 +68,8 @@
       "requiredView": "side",
       "sides": ["left", "right"],
       "kind": "rom",
-      "instruction": "Please stand side-on, full upper body in frame, and raise your arm straight forward and up as far as comfortable.",
-      "targetRom": [0, 170],
+      "instruction": "Please stand side-on, full upper body in frame, and raise your straight arm forward and up overhead as far as comfortable.",
+      "targetRom": [0, 180],
       "reliability": "high",
       "joints": {
         "left": { "vertex": 11, "a": 23, "b": 13 },
@@ -83,8 +84,8 @@
       "requiredView": "front",
       "sides": ["left", "right"],
       "kind": "rom",
-      "instruction": "Please face the camera, full upper body in frame, and raise your arm out to the side and up.",
-      "targetRom": [0, 170],
+      "instruction": "Please face the camera, full upper body in frame, and raise your straight arm out to the side and up overhead.",
+      "targetRom": [0, 180],
       "reliability": "high",
       "joints": {
         "left": { "vertex": 11, "a": 23, "b": 13 },
@@ -99,8 +100,8 @@
       "requiredView": "side",
       "sides": ["left", "right"],
       "kind": "rom",
-      "instruction": "Please stand side-on and move your straight arm backward as far as comfortable.",
-      "targetRom": [0, 50],
+      "instruction": "Please stand side-on and move your straight arm backward behind you as far as comfortable.",
+      "targetRom": [0, 60],
       "reliability": "medium",
       "joints": {
         "left": { "vertex": 11, "a": 23, "b": 13 },
@@ -115,8 +116,8 @@
       "requiredView": "side",
       "sides": ["left", "right"],
       "kind": "rom",
-      "instruction": "Please keep your upper arm still and bend then straighten your elbow.",
-      "targetRom": [0, 145],
+      "instruction": "Please keep your upper arm still against your side and bend your elbow to touch your shoulder, then straighten it fully.",
+      "targetRom": [0, 150],
       "reliability": "high",
       "joints": {
         "left": { "vertex": 13, "a": 11, "b": 15 },
@@ -131,8 +132,21 @@
       "requiredView": "side",
       "sides": [],
       "kind": "rom",
-      "instruction": "Please stand side-on, full body in frame, and slowly bend forward from the waist.",
+      "instruction": "Please stand side-on, full body in frame, and slowly bend forward from the waist reaching toward your toes.",
       "targetRom": [0, 80],
+      "reliability": "medium",
+      "joints": { "center": { "vertex": 23, "a": 11, "b": 25 } }
+    },
+    {
+      "id": "trunk_extension",
+      "region": "trunk",
+      "label": "Extension",
+      "plane": "sagittal",
+      "requiredView": "side",
+      "sides": [],
+      "kind": "rom",
+      "instruction": "Please stand side-on, full body in frame, hands on hips, and gently lean backward as far as comfortable.",
+      "targetRom": [0, 30],
       "reliability": "medium",
       "joints": { "center": { "vertex": 23, "a": 11, "b": 25 } }
     },
@@ -144,7 +158,7 @@
       "requiredView": "front",
       "sides": ["left", "right"],
       "kind": "rom",
-      "instruction": "Please face the camera, full body in frame, and slide your hand down the side of your leg.",
+      "instruction": "Please face the camera, full body in frame, and slide your hand down the side of your leg toward your knee.",
       "targetRom": [0, 35],
       "reliability": "high",
       "joints": {
@@ -160,7 +174,7 @@
       "requiredView": "side",
       "sides": ["left", "right"],
       "kind": "rom",
-      "instruction": "Please stand side-on, full body in frame, and lift your knee up toward your chest.",
+      "instruction": "Please stand side-on, full body in frame, holding support, and lift your knee up toward your chest.",
       "targetRom": [0, 120],
       "reliability": "medium",
       "joints": {
@@ -176,7 +190,7 @@
       "requiredView": "front",
       "sides": ["left", "right"],
       "kind": "rom",
-      "instruction": "Please face the camera, full body in frame, and move your straight leg out to the side.",
+      "instruction": "Please face the camera, full body in frame, holding support, and move your straight leg out to the side.",
       "targetRom": [0, 45],
       "reliability": "medium",
       "joints": {
@@ -192,12 +206,28 @@
       "requiredView": "side",
       "sides": ["left", "right"],
       "kind": "rom",
-      "instruction": "Please stand side-on, full body in frame, and bend then straighten your knee.",
+      "instruction": "Please stand side-on, full body in frame, and bend your knee to bring your heel toward your buttock, then straighten it fully.",
       "targetRom": [0, 135],
       "reliability": "high",
       "joints": {
         "left": { "vertex": 25, "a": 23, "b": 27 },
         "right": { "vertex": 26, "a": 24, "b": 28 }
+      }
+    },
+    {
+      "id": "ankle_dorsi_plantarflexion",
+      "region": "ankle",
+      "label": "Dorsiflexion / Plantarflexion",
+      "plane": "sagittal",
+      "requiredView": "side",
+      "sides": ["left", "right"],
+      "kind": "rom",
+      "instruction": "Please sit or stand side-on with the foot clearly in frame, and point your foot up toward you, then down away from you.",
+      "targetRom": [0, 50],
+      "reliability": "medium",
+      "joints": {
+        "left": { "vertex": 27, "a": 25, "b": 31 },
+        "right": { "vertex": 28, "a": 26, "b": 32 }
       }
     },
     {
@@ -208,7 +238,7 @@
       "requiredView": "front",
       "sides": [],
       "kind": "posture",
-      "instruction": "Please face the camera in your normal relaxed standing posture and hold still.",
+      "instruction": "Please face the camera in your normal relaxed standing posture and hold still while I take the reading.",
       "targetRom": [0, 0],
       "reliability": "high",
       "joints": { "center": { "vertex": 11, "a": 12, "b": 11 } }
@@ -221,7 +251,7 @@
       "requiredView": "side",
       "sides": [],
       "kind": "posture",
-      "instruction": "Please stand side-on in your normal relaxed posture and hold still.",
+      "instruction": "Please stand side-on in your normal relaxed posture and hold still while I take the reading.",
       "targetRom": [0, 0],
       "reliability": "low",
       "joints": { "center": { "vertex": 23, "a": 24, "b": 23 } }

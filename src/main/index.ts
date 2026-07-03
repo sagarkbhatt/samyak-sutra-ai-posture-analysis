@@ -5,10 +5,10 @@
    the local model path — the renderer performs capture + inference (§12, §13). */
 import { app, BrowserWindow, nativeImage } from 'electron'
 import { join } from 'path'
-import { fileURLToPath } from 'url'
 import { registerIpcHandlers } from './ipc'
 
-const __dirname = fileURLToPath(new URL('.', import.meta.url))
+// Main + preload are built as CommonJS (Electron-safe), so `__dirname` is a
+// native global — no import.meta / fileURLToPath needed.
 
 let mainWindow: BrowserWindow | null = null
 
@@ -23,7 +23,7 @@ function createWindow(): void {
     title: 'Samyak Sutra — AI Posture Analysis',
     titleBarStyle: 'hiddenInset',
     webPreferences: {
-      preload: join(__dirname, '../preload/preload.mjs'),
+      preload: join(__dirname, '../preload/preload.js'),
       sandbox: false,
       contextIsolation: true
     }
