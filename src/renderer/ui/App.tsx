@@ -9,6 +9,7 @@
    MediaStream + cropped <video>, the CropRect, and the ActiveSelection.
    ============================================================ */
 import { useCallback, useEffect, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
 import type { CaptureSource, CropRect, Observation, PermissionStatus } from '@shared/types'
 import type { ActiveSelection, CaptureLoopHandle } from '@shared/ui-contracts'
 import type { FrameAnalysis } from '@shared/pipeline'
@@ -20,6 +21,48 @@ import { SessionControls } from './SessionControls'
 import { LiveReadouts, OverlayCanvas, startCaptureLoop } from '@renderer/overlay'
 import { SessionProvider, SummaryScreen, useSession } from '@renderer/session'
 import './App.css'
+
+/**
+ * Style the cropped-tile viewport + the video inside it so the crop region
+ * (in video pixels) fills the viewport. The viewport takes the crop's aspect
+ * ratio; the video is oversized and translated (percentages of ITS OWN size, so
+ * no layout measurement is needed) so only the crop shows. The OverlayCanvas
+ * then draws its [0,1] landmark coords directly onto the viewport, aligned.
+ */
+function cropDisplayStyle(
+  crop: CropRect | null,
+  dims: { w: number; h: number } | null,
+  stage: { w: number; h: number } | null
+): { viewport: CSSProperties; video: CSSProperties } {
+  if (
+    !crop || !dims || !stage ||
+    crop.width <= 0 || crop.height <= 0 || dims.w <= 0 || dims.h <= 0 || stage.w <= 0 || stage.h <= 0
+  ) {
+    return { viewport: {}, video: { width: '100%', height: '100%', objectFit: 'contain' } }
+  }
+  const { w: vw, h: vh } = dims
+  // Contain the crop's aspect ratio within the available stage area.
+  const scale = Math.min(stage.w / crop.width, stage.h / crop.height)
+  const vpW = Math.round(crop.width * scale)
+  const vpH = Math.round(crop.height * scale)
+  return {
+    viewport: { width: `${vpW}px`, height: `${vpH}px` },
+    video: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      // Oversize the video so the crop region exactly fills the viewport, then
+      // shift it (percentages of the video's own box → no measurement needed).
+      width: `${(vw / crop.width) * 100}%`,
+      height: `${(vh / crop.height) * 100}%`,
+      maxWidth: 'none',
+      maxHeight: 'none',
+      objectFit: 'fill',
+      transformOrigin: 'top left',
+      transform: `translate(${(-crop.x / vw) * 100}%, ${(-crop.y / vh) * 100}%)`
+    }
+  }
+}
 
 /** Build a loggable Observation from the current selection + latest frame. */
 function toObservation(sel: ActiveSelection, a: FrameAnalysis): Observation {
@@ -79,6 +122,9 @@ function AppInner(): JSX.Element {
   // Live cropped <video> handed to overlay/loop, and latest analysis frame.
   const liveVideoRef = useRef<HTMLVideoElement>(null)
   const [analysis, setAnalysis] = useState<FrameAnalysis | null>(null)
+  const [videoDims, setVideoDims] = useState<{ w: number; h: number } | null>(null)
+  const [stageDims, setStageDims] = useState<{ w: number; h: number } | null>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
   const [modelPath, setModelPath] = useState<string | null>(null)
   // Refs mirror state so the capture-loop / logging closures never go stale.
   const loopRef = useRef<CaptureLoopHandle | null>(null)
@@ -275,12 +321,26 @@ function AppInner(): JSX.Element {
       />
     )
   } else {
-    // 'ready' — cropped live video + overlay mount.
+    // 'ready' — show ONLY the cropped patient tile so what the doctor sees (and
+    // screen-shares) matches exactly what the engine analyses, which makes the
+    // skeleton overlay land on the body. The viewport takes the crop's aspect
+    // ratio; the video is scaled/translated (in %s of itself) so the crop region
+    // fills the viewport, and the overlay draws in that same [0,1] space.
+    const cropStyle = cropDisplayStyle(crop, videoDims)
     stage = (
       <div className="stage-live">
-        <video className="stage-video" ref={liveVideoRef} playsInline />
-        {/* INTEGRATION: OverlayCanvas from @renderer/overlay draws landmarks/ROM. */}
-        <OverlayCanvas video={liveVideoRef.current} crop={crop} analysis={analysis} selection={selection} />
+        <div className="stage-crop-viewport" style={cropStyle.viewport}>
+          <video
+            className="stage-video"
+            ref={liveVideoRef}
+            playsInline
+            style={cropStyle.video}
+            onLoadedMetadata={(e) =>
+              setVideoDims({ w: e.currentTarget.videoWidth, h: e.currentTarget.videoHeight })
+            }
+          />
+          <OverlayCanvas video={liveVideoRef.current} crop={crop} analysis={analysis} selection={selection} />
+        </div>
         <button className="btn btn-ghost stage-recrop" onClick={handleRecrop} disabled={sessionActive}>
           Re-crop
         </button>

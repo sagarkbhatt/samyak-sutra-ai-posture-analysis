@@ -119,9 +119,11 @@ export function startCaptureLoop(opts: CaptureLoopOptions): CaptureLoopHandle {
       // primaryAngle tolerates a null body frame (falls back internally).
       activeAngleDeg = primaryAngle(pose, bodyFrame, movement, side)
 
-      // Only accumulate ROM from readings the view actually supports (§8.6):
-      // greyed / unusable frames must not poison min/max/reps.
-      if (activeAngleDeg != null && gate.usable) {
+      // Accumulate ROM/reps whenever we have a valid angle. The view gate still
+      // drives the grey-out and the reliability label (§8.6 honest confidence),
+      // but it must not stop us measuring — otherwise min/max/reps never move
+      // when the patient isn't in the ideal view.
+      if (activeAngleDeg != null) {
         tracker.update(activeAngleDeg)
       }
       rom = tracker.state ?? EMPTY_ROM
