@@ -7,7 +7,10 @@ import { fileURLToPath } from 'url'
 import { pipeline } from 'stream/promises'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
-const OUT = resolve(__dirname, '../resources/models/pose_landmarker_full.task')
+// Served from the renderer's public dir so it loads over the same origin as the
+// renderer in BOTH dev (http://localhost) and packaged (file://) builds — a
+// file:// path can't be fetched from the dev http origin.
+const OUT = resolve(__dirname, '../src/renderer/public/models/pose_landmarker_full.task')
 const URL =
   'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/latest/pose_landmarker_full.task'
 

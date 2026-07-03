@@ -24,3 +24,6 @@ build/icon.icns
 # ---- Env ----
 .env
 .env.local
+
+# Pose model now served from renderer public dir
+src/renderer/public/models/*.task

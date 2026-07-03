@@ -170,15 +170,25 @@ export function startCaptureLoop(opts: CaptureLoopOptions): CaptureLoopHandle {
 
   // Init the engine, then start pumping. rAF is scheduled immediately so the
   // loop is live (and stoppable) even while the model loads.
+  console.info('[captureLoop] initialising pose engine with model:', opts.modelPath)
   poseEngine
     .init(opts.modelPath)
     .then(() => {
       ready = true
+      console.info('[captureLoop] pose engine ready — analysing frames')
     })
-    .catch(() => {
-      // Model failed to load: leave `ready` false so we never call estimate
-      // on an uninitialised engine. The loop keeps running harmlessly.
+    .catch((err) => {
+      // Model/WASM failed to load: leave `ready` false so we never call estimate
+      // on an uninitialised engine. Surface it — a silent failure looks exactly
+      // like "nothing detected".
       ready = false
+      console.error(
+        '[captureLoop] pose engine failed to initialise. No skeleton will render.',
+        '\n  model:',
+        opts.modelPath,
+        '\n  error:',
+        err
+      )
     })
 
   rafId = requestAnimationFrame(tick)

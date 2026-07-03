@@ -8,12 +8,10 @@ files:
   - '!scripts/*'
   - '!electron.vite.config.{js,ts,mjs,cjs}'
   - '!{.eslintrc,.prettierrc,tsconfig.json,tsconfig.*.json}'
-  - '!{README.md,PRD-posture-rom-tool.md}'
-extraResources:
-  - from: resources/models
-    to: models
-    filter:
-      - '**/*'
+  - '!{README.md,ARCHITECTURE.md,CONFIG.md,PRD-posture-rom-tool.md}'
+# The pose model + MediaPipe WASM ship inside the renderer bundle
+# (src/renderer/public/{models,wasm}) so they load same-origin in both dev and
+# packaged builds — no extraResources needed.
 mac:
   category: public.app-category.medical
   target:

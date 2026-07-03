@@ -87,9 +87,12 @@ function AppInner(): JSX.Element {
   selectionRef.current = selection
   const sessionActiveRef = useRef(false)
 
-  // Resolve the bundled MediaPipe model path once.
+  // The pose model ships in the renderer's public dir so it loads over the same
+  // origin as the renderer in both dev (http://localhost) and packaged (file://)
+  // builds. (A file:// path from the main process can't be fetched by the dev
+  // http origin — that previously left the engine uninitialised.)
   useEffect(() => {
-    void window.api.getModelPath().then(setModelPath)
+    setModelPath(new URL('models/pose_landmarker_full.task', document.baseURI).href)
   }, [])
 
   /** Log the currently-tracked movement as an observation (dedup by
@@ -163,7 +166,10 @@ function AppInner(): JSX.Element {
   // Restarts when the source stream, crop, movement selection or model change.
   useEffect(() => {
     const video = liveVideoRef.current
-    if (gate !== 'ready' || !video || !stream || !selection || !modelPath) return
+    // Skeleton should render as soon as we're capturing — a movement selection
+    // is NOT required (the loop draws the pose regardless; selection only adds
+    // ROM measurement). Waiting for a selection previously left the stage blank.
+    if (gate !== 'ready' || !video || !stream || !modelPath) return
 
     const handle = startCaptureLoop({
       video,
@@ -228,7 +234,13 @@ function AppInner(): JSX.Element {
   /* ---- Stage content per gate ---- */
   let stage: JSX.Element
   if (gate === 'permission') {
-    stage = <PermissionGate status={permission} onRecheck={checkPermission} />
+    stage = (
+      <PermissionGate
+        status={permission}
+        onRecheck={checkPermission}
+        onContinue={() => setGate('source')}
+      />
+    )
   } else if (gate === 'source') {
     stage = (
       <div style={{ width: '100%', display: 'grid', placeItems: 'center' }}>
@@ -306,10 +318,12 @@ function AppInner(): JSX.Element {
 /* ---- Permission gate panel (§12) ---- */
 function PermissionGate({
   status,
-  onRecheck
+  onRecheck,
+  onContinue
 }: {
   status: PermissionStatus
   onRecheck: () => void
+  onContinue: () => void
 }): JSX.Element {
   return (
     <div className="perm-gate" role="dialog" aria-label="Screen recording permission">
@@ -323,8 +337,11 @@ function PermissionGate({
       </p>
       <ol>
         <li>Open Privacy &amp; Security settings below.</li>
-        <li>Enable <strong>Samyak Sutra</strong> under Screen Recording.</li>
-        <li>Relaunch the app to apply.</li>
+        <li>
+          Enable <strong>Samyak Sutra</strong> under Screen Recording.
+          <em> (in development it is listed as “Electron”.)</em>
+        </li>
+        <li>Relaunch, or use “Continue anyway” below.</li>
       </ol>
       <div className="perm-gate-actions">
         <button className="btn btn-primary" onClick={() => void window.api.openPrivacySettings()}>
@@ -334,9 +351,18 @@ function PermissionGate({
           Relaunch
         </button>
       </div>
-      <button className="btn btn-ghost" onClick={onRecheck}>
-        {status === 'denied' || status === 'restricted' ? 'Re-check permission' : 'Check again'}
-      </button>
+      <div className="perm-gate-actions">
+        <button className="btn btn-ghost" onClick={onRecheck}>
+          {status === 'denied' || status === 'restricted' ? 'Re-check permission' : 'Check again'}
+        </button>
+        <button className="btn btn-ghost" onClick={onContinue} title="Skip the check — capture may still work if permission is granted">
+          Continue anyway →
+        </button>
+      </div>
+      <p className="perm-hint">
+        Already granted it but still stuck here? macOS can report a stale status for unsigned dev
+        builds — click <strong>Continue anyway</strong>; if the window list appears, capture works.
+      </p>
     </div>
   )
 }
