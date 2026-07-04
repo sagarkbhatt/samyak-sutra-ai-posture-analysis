@@ -1,0 +1,125 @@
+/* ============================================================
+   PatientPanel — picker + search + create/edit demographics.
+   Panel-resident block (no scrim); tokens + shared primitives.
+   ============================================================ */
+.pp { display: flex; flex-direction: column; gap: var(--s3); }
+
+.pp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.pp-head .panel-section-title { margin-bottom: 0; }
+.pp-new { padding: var(--s1) var(--s3); font-size: var(--text-xs); }
+
+/* ---- Active patient card ---- */
+.pp-active {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3);
+  background: var(--teal-bg);
+  border: 1px solid var(--teal-bg-mid);
+  border-radius: var(--r-md);
+}
+.pp-active-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.pp-active-ref {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--teal-deeper);
+}
+.pp-active-name {
+  font-size: var(--text-sm);
+  color: var(--gray-700);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pp-active-meta { font-size: var(--text-xs); color: var(--gray-500); }
+.pp-active-actions {
+  margin-left: auto;
+  display: flex;
+  gap: var(--s1);
+}
+.pp-active-actions .btn { padding: var(--s1) var(--s2); font-size: var(--text-xs); }
+
+.pp-none { font-size: var(--text-xs); color: var(--gray-500); line-height: 1.45; }
+
+/* ---- Search + list ---- */
+.pp-input {
+  font-family: var(--font);
+  font-size: var(--text-sm);
+  color: var(--text);
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--r-md);
+  padding: var(--s2) var(--s3);
+  transition: border-color var(--dur-fast) var(--ease-std),
+    box-shadow var(--dur-fast) var(--ease-std);
+  width: 100%;
+}
+.pp-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px var(--teal-bg-mid);
+}
+.pp-input-sm { width: 6rem; text-align: right; }
+.pp-select { appearance: auto; }
+
+.pp-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  max-height: 32vh;
+  overflow-y: auto;
+}
+.pp-item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+  padding: var(--s2) var(--s3);
+  border-radius: var(--r-md);
+  background: var(--gray-50);
+  border: 1.5px solid var(--gray-200);
+  text-align: left;
+}
+.pp-item:hover:not(:disabled) { border-color: var(--teal-light); }
+.pp-item:focus-visible {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px var(--teal-bg-mid);
+}
+.pp-item.is-active {
+  border-color: var(--teal);
+  background: var(--teal-bg);
+}
+.pp-item-ref { font-size: var(--text-sm); font-weight: 600; color: var(--gray-800); }
+.pp-item-name {
+  font-size: var(--text-xs);
+  color: var(--gray-600);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pp-item-meta { margin-left: auto; font-size: var(--text-xs); color: var(--gray-400); }
+
+/* ---- Create / edit form ---- */
+.pp-form { display: flex; flex-direction: column; gap: var(--s3); }
+.pp-field { display: flex; flex-direction: column; gap: var(--s1); flex: 1; }
+.pp-label { font-size: var(--text-xs); font-weight: 600; color: var(--gray-700); }
+.pp-required { font-weight: 400; color: var(--gray-400); }
+.pp-row { display: flex; gap: var(--s3); }
+.pp-hint { font-size: var(--text-xs); color: var(--gray-500); }
+.pp-error { font-size: var(--text-xs); color: var(--danger); }
+.pp-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--s2);
+  padding-top: var(--s1);
+}

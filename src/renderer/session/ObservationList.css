@@ -1,0 +1,150 @@
+/* ObservationList — live per-session observation panel.
+   White card rows, teal accents, compact clinical layout. Tokens only. */
+.ss-obslist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-xs);
+  min-height: 0;
+}
+
+.ss-obslist-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+.ss-obslist-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--teal-dark);
+}
+.ss-obslist-count {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--teal);
+  background: var(--teal-bg);
+  border-radius: var(--r-full);
+  padding: 1px var(--s2);
+}
+
+.ss-obslist-empty {
+  font-size: var(--text-sm);
+  color: var(--gray-500);
+  padding: var(--s2) 0;
+}
+
+.ss-obslist-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  overflow-y: auto;
+  min-height: 0;
+}
+
+/* One observation row */
+.ss-obs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s3);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--r-sm);
+  background: var(--gray-50);
+}
+
+.ss-obs-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.ss-obs-id { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.ss-obs-region {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--gray-500);
+}
+.ss-obs-movement {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text);
+}
+.ss-obs-value {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--teal-dark);
+  white-space: nowrap;
+}
+
+.ss-obs-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  flex-wrap: wrap;
+}
+.ss-obs-conf {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--gray-600);
+}
+.ss-obs-comp {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--cta-hover);
+  background: var(--cta-bg);
+  border-radius: var(--r-full);
+  padding: 1px var(--s2);
+}
+
+/* V2 'coarse' reliability tier (matches the HUD styling). */
+.ss-obslist .chip.chip-coarse {
+  background: var(--gray-100);
+  color: var(--gray-500);
+  border: 1px dashed var(--gray-400);
+}
+
+/* Inline per-observation note */
+.ss-obs-note {
+  font-family: var(--font);
+  font-size: var(--text-xs);
+  color: var(--text);
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--r-sm);
+  background: var(--white);
+  outline: none;
+}
+.ss-obs-note:focus { border-color: var(--teal-light); }
+.ss-obs-note::placeholder { color: var(--gray-400); }
+
+/* Row actions */
+.ss-obs-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+}
+.ss-obs-spacer { flex: 1; }
+.ss-obs-act {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--gray-600);
+  background: var(--gray-100);
+  padding: var(--s1) var(--s2);
+  border-radius: var(--r-sm);
+}
+.ss-obs-act:hover:not(:disabled) { background: var(--gray-200); }
+.ss-obs-act-icon { min-width: 26px; }
+.ss-obs-act-danger { color: var(--danger); background: var(--danger-bg); }
+.ss-obs-act-danger:hover:not(:disabled) { background: #fde5e5; }

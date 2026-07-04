@@ -20,11 +20,14 @@
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "^0.10.14",
+    "better-sqlite3": "^12.11.1",
     "electron-updater": "^6.3.9",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@electron/rebuild": "^4.1.0",
+    "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^22.10.2",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",

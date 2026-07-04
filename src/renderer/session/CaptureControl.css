@@ -1,0 +1,86 @@
+/* CaptureControl — the explicit hold-to-measure capture control.
+   Big primary action, live phase feedback, cancel. Tokens only. */
+.ss-capture {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s3) var(--s4);
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-xs);
+}
+
+/* The big explicit action (Part C.1). */
+.ss-capture-btn {
+  width: 100%;
+  padding: var(--s4) var(--s5);
+  font-size: var(--text-base);
+}
+
+/* One-line reason/explainer under the button. */
+.ss-capture-hint {
+  font-size: var(--text-xs);
+  color: var(--gray-500);
+  line-height: 1.35;
+}
+
+/* Post-capture confirmation flash. */
+.ss-capture-flash {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.ss-capture-flash-ok   { color: var(--ok); }
+.ss-capture-flash-fail { color: var(--danger); }
+
+/* Live phase feedback while a capture is armed. */
+.ss-capture-live {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3);
+  border-radius: var(--r-sm);
+  background: var(--teal-bg);
+  border: 1px solid var(--teal-bg-mid);
+}
+.ss-capture-live[data-phase='sampling'] {
+  background: var(--cta-bg);
+  border-color: var(--cta);
+}
+.ss-capture-count {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--teal-dark);
+  min-width: 1.4em;
+  text-align: center;
+}
+.ss-capture-cue {
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+}
+.ss-capture-cue-strong {
+  font-weight: 600;
+  color: var(--cta-hover);
+  white-space: nowrap;
+}
+
+/* Sample-fill progress bar during the sampling window. */
+.ss-capture-bar {
+  flex: 1;
+  height: 8px;
+  border-radius: var(--r-full);
+  background: var(--gray-200);
+  overflow: hidden;
+}
+.ss-capture-bar-fill {
+  height: 100%;
+  border-radius: var(--r-full);
+  background: var(--cta);
+  transition: width var(--dur-fast) var(--ease-std);
+}
+.ss-capture-samples {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--gray-600);
+  flex-shrink: 0;
+}

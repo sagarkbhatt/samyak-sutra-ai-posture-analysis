@@ -9,6 +9,7 @@ import { pathToFileURL } from 'url'
 import { IPC } from '../shared/types'
 import type { CaptureSource, PermissionStatus } from '../shared/types'
 import { listSources } from './capture'
+import { registerExportHandlers } from './exports'
 import { getScreenPermissionStatus, openPrivacySettings, relaunchApp } from './permissions'
 
 /** Path to the bundled MediaPipe pose model, relative to the resources root. */
@@ -37,6 +38,9 @@ function getModelPath(): string {
  *   openPrivacySettings  → Promise<void>
  *   relaunch             → void (fire-and-forget `.send`)
  *   getModelPath         → Promise<string>  (file:// URL)
+ *   saveSnapshot         → Promise<string | null>  (exports.ts, WS4)
+ *   printReportPdf       → Promise<string | null>  (exports.ts, WS4)
+ * (The db:* channels are registered separately by initDatabase in db/.)
  */
 export function registerIpcHandlers(): void {
   ipcMain.handle(IPC.listSources, async (): Promise<CaptureSource[]> => listSources())
@@ -57,4 +61,8 @@ export function registerIpcHandlers(): void {
   ipcMain.on(IPC.relaunch, () => {
     relaunchApp()
   })
+
+  // Explicit doctor-initiated exports (snapshot PNG / report PDF) — the only
+  // pixel path out of the app (§12); implemented in exports.ts.
+  registerExportHandlers()
 }

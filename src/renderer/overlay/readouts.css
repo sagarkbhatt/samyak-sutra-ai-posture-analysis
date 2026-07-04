@@ -108,6 +108,42 @@
   font-weight: 600;
 }
 
+/* V2: per-frame quality strip (visibility / depth sanity / motion state) */
+.ss-hud-quality {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  flex-wrap: wrap;
+}
+.ss-hud-q {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--hud-muted);
+  padding: 1px var(--s2);
+  border: 1px solid rgba(240, 253, 249, 0.18);
+  border-radius: var(--r-full);
+}
+.ss-hud-q-ok   { color: var(--teal-bg-mid); border-color: var(--hud-line); }
+.ss-hud-q-warn { color: var(--star); border-color: var(--star); }
+
+/* V2: last hold-to-measure capture (aggregated value + confidence) */
+.ss-hud-capture {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding-top: var(--s2);
+  border-top: 1px solid rgba(240, 253, 249, 0.14);
+}
+
+/* V2: 'coarse' reliability tier — depth-limited, directional only.
+   Dashed outline signals "not goniometric" at a glance. */
+.chip.chip-coarse {
+  background: var(--gray-100);
+  color: var(--gray-500);
+  border: 1px dashed var(--gray-400);
+}
+
 /* Reposition nudge (only when the view can't support the movement) */
 .ss-hud-nudge {
   font-size: var(--text-xs);

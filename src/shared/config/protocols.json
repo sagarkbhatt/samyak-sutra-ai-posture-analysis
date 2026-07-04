@@ -1,0 +1,16 @@
+{
+  "_note": "Named assessment batteries (Part C). side: 'both' = bilateral flow (left then right, auto-paired for asymmetry). WS3 owns the full set; this is a seed exercising the schema.",
+  "protocols": [
+    {
+      "id": "cervical_screen",
+      "label": "Cervical screen",
+      "description": "Neck ROM + forward-head posture work-up.",
+      "steps": [
+        { "movementId": "neck_flexion_extension", "side": "center" },
+        { "movementId": "neck_lateral_flexion", "side": "both" },
+        { "movementId": "neck_rotation", "side": "both" },
+        { "movementId": "neck_forward_head_cva", "side": "center" }
+      ]
+    }
+  ]
+}

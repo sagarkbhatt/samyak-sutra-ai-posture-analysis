@@ -42,20 +42,49 @@ export function buildSummaryDoc(state: SessionState): SummaryDoc {
   }
 }
 
+/**
+ * V2 analytics suffix for an observation line: normative %, asymmetry,
+ * compensation flags, quality flags, capture confidence and the per-obs
+ * note. Purely additive — every segment renders ONLY when its field is
+ * present, so V1 observations produce the exact V1 line (frozen §11.1).
+ */
+function v2Extras(obs: Observation): string {
+  const parts: string[] = []
+  if (obs.normative_pct != null) {
+    const deficit =
+      obs.normative_deficit != null ? ` (deficit ${obs.normative_deficit} deg)` : ''
+    parts.push(`Norm ${obs.normative_pct}%${deficit}.`)
+  }
+  if (obs.asymmetry_pct != null) parts.push(`Asymmetry ${obs.asymmetry_pct}%.`)
+  if (obs.compensation_flags && obs.compensation_flags.length > 0) {
+    parts.push(`Compensations: ${obs.compensation_flags.join(', ')}.`)
+  }
+  if (obs.quality_flags.length > 0) parts.push(`Quality: ${obs.quality_flags.join(', ')}.`)
+  if (obs.confidence != null) parts.push(`Confidence ${Math.round(obs.confidence * 100)}%.`)
+  if (obs.note) parts.push(`Note: ${obs.note}`)
+  return parts.length > 0 ? ` ${parts.join(' ')}` : ''
+}
+
 /** One "Observations" bullet line for a ROM movement. */
 function formatRomLine(obs: Observation): string {
   const head = `${regionSideLabel(obs)} — ${titleCase(obs.movement)} (${obs.plane}/${obs.view_used})`
   const repsPart = obs.reps > 0 ? `${obs.reps} reps, ` : ''
   const rom = `ROM ${obs.rom_min} to ${obs.rom_max} deg (excursion ${obs.excursion})`
   const target = `Target ${obs.target_rom[0]} to ${obs.target_rom[1]}`
-  return `- ${head}: ${repsPart}${rom}. ${target}.`
+  return `- ${head}: ${repsPart}${rom}. ${target}.${v2Extras(obs)}`
 }
 
 /** One "Observations" bullet line for a static posture reading (§11.1). */
 function formatPostureLine(obs: Observation): string {
   const region = REGION_LABELS[obs.region] ?? obs.region
   const value = obs.posture_value ?? obs.rom_max
-  return `- ${region} — ${titleCase(obs.movement)} (${obs.view_used}): ${value} deg.`
+  const metrics =
+    obs.metric_values && Object.keys(obs.metric_values).length > 0
+      ? ` [${Object.entries(obs.metric_values)
+          .map(([k, v]) => `${k} ${v} deg`)
+          .join(', ')}]`
+      : ''
+  return `- ${region} — ${titleCase(obs.movement)} (${obs.view_used}): ${value} deg.${metrics}${v2Extras(obs)}`
 }
 
 /** The exact §11.1 human-readable, copy-paste layout. */

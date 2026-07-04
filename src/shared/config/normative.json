@@ -1,0 +1,10 @@
+{
+  "_note": "Age/sex-adjusted normative ROM bands (AAOS/AMA-style). Matched most-specific-first: exact sex beats 'any', narrower age band beats wider. WS3 owns the full catalogue; entries here are seed rows so the schema is exercised.",
+  "entries": [
+    { "movementId": "neck_flexion_extension", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 60] },
+    { "movementId": "shoulder_flexion", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 180] },
+    { "movementId": "shoulder_flexion", "sex": "any", "ageMin": 65, "ageMax": 120, "rom": [0, 165] },
+    { "movementId": "elbow_flexion_extension", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 150] },
+    { "movementId": "knee_flexion_extension", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 135] }
+  ]
+}

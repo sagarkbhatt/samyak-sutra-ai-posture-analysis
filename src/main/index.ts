@@ -5,6 +5,7 @@
    the local model path — the renderer performs capture + inference (§12, §13). */
 import { app, BrowserWindow, nativeImage } from 'electron'
 import { join } from 'path'
+import { closeDatabase, initDatabase } from './db'
 import { registerIpcHandlers } from './ipc'
 
 // Main + preload are built as CommonJS (Electron-safe), so `__dirname` is a
@@ -72,6 +73,9 @@ if (!gotSingleInstanceLock) {
   app.whenReady().then(() => {
     setDockIcon()
     registerIpcHandlers()
+    // Persistence (WS4): open + migrate the SQLite store under userData and
+    // register the db:* IPC handlers before the renderer can call them.
+    initDatabase()
     createWindow()
 
     app.on('activate', () => {
@@ -82,4 +86,9 @@ if (!gotSingleInstanceLock) {
 
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit()
+})
+
+// Close the SQLite store on the way out (clean close checkpoints the WAL).
+app.on('will-quit', () => {
+  closeDatabase()
 })

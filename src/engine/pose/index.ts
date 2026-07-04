@@ -14,3 +14,4 @@ export {
 } from './angles'
 export { RepCounter, RomTracker } from './reps'
 export type { RepCounterOptions } from './reps'
+export { getMeasure, getScan, deriveSkeleton } from './measures'

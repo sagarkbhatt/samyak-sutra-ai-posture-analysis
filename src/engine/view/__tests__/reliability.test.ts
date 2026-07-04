@@ -96,14 +96,24 @@ describe('gateReliability', () => {
     expect(gate.reliability).toBe('medium')
   })
 
-  it('does not downgrade below low', () => {
+  it('does not downgrade below coarse (the V2 floor)', () => {
     const gate = gateReliability(
       movement('front', 'transverse'),
       view('front', 5, 0.1),
       'low',
       THRESHOLDS
     )
-    expect(gate.reliability).toBe('low')
+    expect(gate.reliability).toBe('coarse')
+  })
+
+  it('floors at coarse', () => {
+    const gate = gateReliability(
+      movement('front', 'transverse'),
+      view('front', 5, 0.1),
+      'coarse',
+      THRESHOLDS
+    )
+    expect(gate.reliability).toBe('coarse')
   })
 
   it('tolerates a borderline angled reading near the required view', () => {

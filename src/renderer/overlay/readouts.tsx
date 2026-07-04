@@ -1,5 +1,5 @@
 /* ============================================================
-   LiveReadouts (Agent 5, §8.8) — the glanceable HUD over the stage.
+   LiveReadouts (Agent 5/WS5, §8.8) — the glanceable HUD over the stage.
 
    Shows, at a glance during a live consult (and readable to the
    patient once the window is screen-shared):
@@ -9,7 +9,11 @@
      • rep count;
      • session timer (from props.sessionTimerSec);
      • live Front / Side / Angled view indicator;
-     • a reliability chip.
+     • a reliability chip — including the V2 'coarse' tier
+       (directionally useful, not goniometric);
+     • V2 frame quality: landmark visibility, segment (depth) sanity
+       and the paused/moving state driving the velocity gate;
+     • the value + confidence of the last hold-to-measure capture.
 
    Honest confidence (§8.6): when the current view can't support the
    selected movement (gate.usable === false) the angle/ROM numbers are
@@ -17,6 +21,7 @@
    ============================================================ */
 import type { LiveReadoutsProps } from '@shared/ui-contracts'
 import type { Reliability, ViewKind } from '@shared/types'
+import { lastCaptureOf } from './captureLoop'
 import './readouts.css'
 
 const VIEW_LABEL: Record<ViewKind, string> = {
@@ -32,11 +37,16 @@ const REGION_LABEL: Record<string, string> = {
   trunk: 'Trunk',
   hip: 'Hip',
   knee: 'Knee',
+  ankle: 'Ankle',
   posture: 'Posture'
 }
 
 function fmtDeg(n: number | null | undefined): string {
   return n == null ? '—' : `${Math.round(n)}°`
+}
+
+function fmtPct(n: number | null | undefined): string {
+  return n == null ? '—' : `${Math.round(n * 100)}%`
 }
 
 function fmtTimer(totalSec: number): string {
@@ -63,6 +73,8 @@ export function LiveReadouts(props: LiveReadoutsProps): JSX.Element {
   const usable = gate?.usable ?? false
   const rom = analysis?.rom ?? null
   const angle = analysis?.activeAngleDeg ?? null
+  const quality = analysis?.quality ?? null
+  const lastCapture = lastCaptureOf(analysis)
 
   // Grey the value block when the live view can't support the movement (§8.6).
   const valClass = usable ? 'ss-hud-val mono' : 'ss-hud-val mono greyed'
@@ -110,6 +122,29 @@ export function LiveReadouts(props: LiveReadoutsProps): JSX.Element {
           <span className="ss-hud-val mono">{rom?.reps ?? 0}</span>
         </div>
       </div>
+
+      {/* V2: per-frame quality — visibility, depth sanity, motion state */}
+      {quality ? (
+        <div className="ss-hud-quality" aria-label="Frame quality">
+          <span className="ss-hud-q mono">vis {fmtPct(quality.visibility)}</span>
+          <span className={`ss-hud-q${quality.segmentSanityOk ? '' : ' ss-hud-q-warn'}`}>
+            {quality.segmentSanityOk ? 'depth ok' : 'depth ?'}
+          </span>
+          <span className={`ss-hud-q${quality.paused ? ' ss-hud-q-ok' : ''}`}>
+            {quality.paused ? 'still' : 'moving'}
+          </span>
+        </div>
+      ) : null}
+
+      {/* V2: last hold-to-measure capture — aggregated value + confidence */}
+      {lastCapture ? (
+        <div className="ss-hud-capture" aria-label="Last capture">
+          <span className="ss-hud-stat-k">Last capture</span>
+          <span className="ss-hud-val mono">
+            {fmtDeg(lastCapture.valueDeg)} · conf {fmtPct(lastCapture.confidence)}
+          </span>
+        </div>
+      ) : null}
 
       {/* Bottom row: live view indicator + reliability chip (+ nudge) */}
       <div className="ss-hud-foot">

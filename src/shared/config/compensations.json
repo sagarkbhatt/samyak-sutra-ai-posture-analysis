@@ -1,0 +1,26 @@
+{
+  "_note": "Compensation detection rules (Part D-analytics). metric names are implemented in src/engine/analytics/compensation.ts; a rule fires when |metric| exceeds thresholdDeg during a capture. WS3 owns the full set.",
+  "rules": [
+    {
+      "id": "trunk_lean_during_abduction",
+      "movementIds": ["shoulder_abduction"],
+      "label": "Trunk lean toward opposite side",
+      "metric": "trunk_lean_deg",
+      "thresholdDeg": 8
+    },
+    {
+      "id": "shoulder_hike_during_abduction",
+      "movementIds": ["shoulder_abduction", "shoulder_flexion"],
+      "label": "Shoulder hiking (scapular elevation)",
+      "metric": "shoulder_hike_deg",
+      "thresholdDeg": 6
+    },
+    {
+      "id": "pelvic_hike_during_hip_flexion",
+      "movementIds": ["hip_flexion"],
+      "label": "Pelvic hike on the moving side",
+      "metric": "pelvic_hike_deg",
+      "thresholdDeg": 6
+    }
+  ]
+}

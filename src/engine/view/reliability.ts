@@ -29,8 +29,8 @@ export function nudgeFor(view: ViewKind): string {
   }
 }
 
-const RANK: Record<Reliability, number> = { low: 0, medium: 1, high: 2 }
-const ORDER: Reliability[] = ['low', 'medium', 'high']
+const RANK: Record<Reliability, number> = { coarse: 0, low: 1, medium: 2, high: 3 }
+const ORDER: Reliability[] = ['coarse', 'low', 'medium', 'high']
 
 /** Drop reliability by one notch, floored at 'low'. */
 function downgrade(r: Reliability): Reliability {

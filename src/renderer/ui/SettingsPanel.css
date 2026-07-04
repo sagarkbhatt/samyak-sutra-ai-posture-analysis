@@ -1,0 +1,114 @@
+/* ============================================================
+   SettingsPanel — centered modal card over a scrim; grouped
+   controls with help text. Tokens + shared .btn primitives.
+   ============================================================ */
+.sp-root {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s6);
+  background: rgba(15, 61, 61, 0.35);
+}
+
+.sp-card {
+  width: 100%;
+  max-width: 640px;
+  max-height: calc(100vh - var(--s12));
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.sp-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding: var(--s6) var(--s8) var(--s4);
+}
+.sp-title { font-size: var(--text-xl); color: var(--teal-deeper); }
+.sp-sub { margin-top: var(--s1); font-size: var(--text-sm); color: var(--gray-500); }
+
+.sp-body {
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s6);
+  padding: var(--s2) var(--s8) var(--s4);
+}
+
+.sp-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--gray-100);
+}
+.sp-group:first-child { border-top: none; padding-top: 0; }
+
+.sp-field { display: flex; flex-direction: column; gap: var(--s1); }
+.sp-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+}
+.sp-field-label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--gray-800);
+}
+.sp-field-input { display: inline-flex; align-items: center; gap: var(--s2); }
+
+.sp-num {
+  width: 6.5rem;
+  font-size: var(--text-sm);
+  text-align: right;
+  color: var(--text);
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--r-sm);
+  padding: var(--s1) var(--s2);
+}
+.sp-num:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px var(--teal-bg-mid);
+}
+.sp-unit {
+  font-size: var(--text-xs);
+  color: var(--gray-500);
+  min-width: 2.5rem;
+}
+
+.sp-check {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+
+.sp-help {
+  font-size: var(--text-xs);
+  color: var(--gray-500);
+  line-height: 1.45;
+  max-width: 46ch;
+}
+
+.sp-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: var(--s4) var(--s8) var(--s6);
+  border-top: 1px solid var(--gray-100);
+}
+.sp-reset { color: var(--danger); }
+.sp-reset:hover:not(:disabled) { background: var(--danger-bg); }

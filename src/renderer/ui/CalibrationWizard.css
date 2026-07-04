@@ -1,0 +1,157 @@
+/* ============================================================
+   CalibrationWizard — modal card over a scrim; step dots,
+   hold-progress bar, review list. Tokens + shared primitives.
+   ============================================================ */
+.cw-root {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s6);
+  background: rgba(15, 61, 61, 0.35);
+}
+
+.cw-card {
+  width: 100%;
+  max-width: 560px;
+  max-height: calc(100vh - var(--s12));
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--s8);
+}
+
+/* ---- Step indicator ---- */
+.cw-steps {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.cw-step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-full);
+  background: var(--gray-200);
+}
+.cw-step-dot.is-done { background: var(--teal-light); }
+.cw-step-dot.is-active { background: var(--teal); }
+.cw-steps-label {
+  margin-left: var(--s2);
+  font-size: var(--text-xs);
+  color: var(--gray-500);
+}
+
+.cw-title { font-size: var(--text-xl); color: var(--teal-deeper); }
+.cw-text { font-size: var(--text-sm); color: var(--gray-700); line-height: 1.5; }
+.cw-note { font-size: var(--text-xs); color: var(--gray-500); }
+
+/* ---- Positioning instruction callout (mirrors the selector banner) ---- */
+.cw-instruction {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s4);
+  background: var(--teal-bg);
+  border: 1px solid var(--teal-bg-mid);
+  border-left: 4px solid var(--teal);
+  border-radius: var(--r-md);
+}
+.cw-instruction-title {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--teal-dark);
+}
+
+/* ---- Status lines ---- */
+.cw-ok { font-size: var(--text-sm); color: var(--ok); font-weight: 600; }
+.cw-warn { font-size: var(--text-sm); color: var(--cta-hover); font-weight: 600; }
+.cw-error {
+  font-size: var(--text-sm);
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-radius: var(--r-md);
+  padding: var(--s3) var(--s4);
+  line-height: 1.45;
+}
+
+/* Honest skip copy */
+.cw-skip-warning {
+  font-size: var(--text-xs);
+  color: var(--gray-600);
+  background: var(--cta-bg);
+  border: 1px solid #FDE4CB;
+  border-radius: var(--r-md);
+  padding: var(--s3) var(--s4);
+  line-height: 1.5;
+}
+
+/* ---- Hold progress ---- */
+.cw-hold { display: flex; flex-direction: column; gap: var(--s2); }
+.cw-progress {
+  height: 10px;
+  border-radius: var(--r-full);
+  background: var(--gray-100);
+  overflow: hidden;
+}
+.cw-progress-fill {
+  height: 100%;
+  border-radius: var(--r-full);
+  background: var(--teal);
+  transition: width 100ms linear;
+}
+.cw-hold-meta { font-size: var(--text-xs); color: var(--gray-500); }
+
+/* ---- Review list ---- */
+.cw-review {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.cw-review-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  border-bottom: 1px solid var(--gray-100);
+}
+.cw-review-row:last-child { border-bottom: none; }
+.cw-review-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-full);
+  flex: none;
+  align-self: center;
+}
+.cw-review-dot.is-ok { background: var(--ok); }
+.cw-review-dot.is-miss { background: var(--gray-300); }
+.cw-review-label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--gray-800);
+  min-width: 9rem;
+}
+.cw-review-value { font-size: var(--text-sm); color: var(--gray-600); line-height: 1.4; }
+
+/* ---- Actions ---- */
+.cw-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding-top: var(--s2);
+}
+.cw-actions-right { display: flex; gap: var(--s2); }
