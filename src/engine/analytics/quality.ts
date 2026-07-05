@@ -27,11 +27,13 @@ const MIN_SMOOTHNESS_SAMPLES = 8
 /** Excursion (deg) below which the stream is treated as "no movement". */
 const MIN_EXCURSION_DEG = 1
 /**
- * Normalised-jerk reference: a sampled minimum-jerk-like half-cosine stroke
- * scores NJ ≈ 8, so NJ_REF = 20 maps clean clinical movement to ~0.7+ and
- * tremorous streams (NJ in the hundreds+) toward 0.
+ * Characteristic time (s) for the dimensionless jerk normalisation. Chosen
+ * so a clean ~0.5 Hz clinical movement scores ≈ 0.4–0.9 while landmark
+ * tremor (high-frequency noise) drives the score toward 0. Unlike the
+ * classic T^5 integral form, this normalisation does not penalise longer
+ * multi-rep captures.
  */
-const NJ_REF = 20
+const SMOOTHNESS_TAU_S = 0.5
 
 /** Rep segmentation hysteresis (deg) — matches the RepCounter default. */
 const REP_HYSTERESIS_DEG = 8
@@ -50,15 +52,16 @@ function cleanSamples(samples: QualitySample[]): QualitySample[] {
 }
 
 /**
- * Smoothness = 1 / (1 + NJ / NJ_REF), where NJ is the dimensionless
- * normalised jerk of the angle stream:
+ * Smoothness = 1 / (1 + NJ), where NJ is a dimensionless inverse-normalised
+ * jerk of the angle stream:
  *
- *   NJ = sqrt( (T^5 / (2·A²)) · Σ jerk_i² · Δt )
+ *   NJ = RMS(jerk) · τ³ / A
  *
- * with T = capture duration (s), A = angular excursion (deg) and jerk the
- * third finite difference of the angle. Amplitude/duration normalisation
- * makes slow-small and fast-large movements comparable; the reciprocal map
- * bounds the score to (0, 1].
+ * with jerk the third finite difference of the angle (deg/s³), A the
+ * angular excursion (deg) and τ a fixed characteristic time. RMS (not the
+ * time integral) keeps the score duration-independent, so a long multi-rep
+ * capture is judged by its tremor content, not its length. The reciprocal
+ * map bounds the score to (0, 1].
  */
 function computeSmoothness(samples: QualitySample[]): number | null {
   if (samples.length < MIN_SMOOTHNESS_SAMPLES) return null
@@ -83,10 +86,10 @@ function computeSmoothness(samples: QualitySample[]): number | null {
   const jerk = diff(diff(diff(angles)))
   if (jerk.length === 0) return null
 
-  const jerkSqIntegral = jerk.reduce((acc, j) => acc + j * j, 0) * dt
-  const nj = Math.sqrt((Math.pow(T, 5) / (2 * A * A)) * jerkSqIntegral)
+  const rmsJerk = Math.sqrt(jerk.reduce((acc, j) => acc + j * j, 0) / jerk.length)
+  const nj = (rmsJerk * Math.pow(SMOOTHNESS_TAU_S, 3)) / A
   if (!Number.isFinite(nj)) return null
-  return 1 / (1 + nj / NJ_REF)
+  return 1 / (1 + nj)
 }
 
 /**
