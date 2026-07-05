@@ -224,11 +224,15 @@ describe('functional measures', () => {
 describe('posture scans', () => {
   it('sagittal_profile reports all four metrics on a neutral side view', () => {
     const pose = makePose((w, s) => {
-      // World: neutral upright left-side chain (ear over shoulder over hip).
-      setStanding(w)
-      setW(w, PoseLandmark.LEFT_EAR, 0.2, 0.7, 0)
+      // World: neutral upright — ear over shoulder over hip (collinear
+      // vertical chain per side), knee straight under the pelvis centre.
+      setW(w, PoseLandmark.LEFT_EAR, 0.15, 0.7, 0)
+      setW(w, PoseLandmark.RIGHT_EAR, -0.15, 0.7, 0)
+      setW(w, PoseLandmark.LEFT_SHOULDER, 0.15, 0.45, 0)
+      setW(w, PoseLandmark.RIGHT_SHOULDER, -0.15, 0.45, 0)
       setW(w, PoseLandmark.LEFT_HIP, 0.15, 0, 0)
-      setW(w, PoseLandmark.LEFT_KNEE, 0.15, -0.45, 0)
+      setW(w, PoseLandmark.RIGHT_HIP, -0.15, 0, 0)
+      setW(w, PoseLandmark.LEFT_KNEE, 0, -0.45, 0)
       // Screen: side view, ear up-and-forward of the shoulder by equal parts.
       setS(s, PoseLandmark.LEFT_SHOULDER, 0.5, 0.6)
       setS(s, PoseLandmark.RIGHT_SHOULDER, 0.5, 0.6)
@@ -296,7 +300,8 @@ describe('deriveSkeleton (Part E-overlay)', () => {
     expect(d.neckBase!.x).toBeCloseTo(0.5, 6)
     expect(d.neckBase!.y).toBeGreaterThan(0.3)
     expect(d.neckBase!.y).toBeLessThanOrEqual(0.4)
-    expect(d.midTrunk).toEqual(expect.objectContaining({ x: 0.5, y: 0.6 }))
+    expect(d.midTrunk!.x).toBeCloseTo(0.5, 6)
+    expect(d.midTrunk!.y).toBeCloseTo(0.6, 6)
     expect(d.segments).toEqual([
       ['earMid', 'shoulderMid'],
       ['shoulderMid', 'midTrunk'],
