@@ -1,10 +1,69 @@
 {
-  "_note": "Age/sex-adjusted normative ROM bands (AAOS/AMA-style). Matched most-specific-first: exact sex beats 'any', narrower age band beats wider. WS3 owns the full catalogue; entries here are seed rows so the schema is exercised.",
+  "_note": "Age/sex-adjusted normative ROM bands (AAOS/AMA-style, degrees). Matched most-specific-first by findNormative(): exact sex beats 'any', narrower age band beats wider. Every movement in movements.json has at least one 'any' 0–120 row; 65+ rows encode the age-related decline documented for that joint (roughly 10–20% loss of end-range). Fully editable by the clinical side — add narrower age/sex bands as your clinic's reference data requires.",
+  "_posture_functional_note": "Rows for posture scans and functional tests mirror the movement's targetRom so every observation has a comparison band; normative %/deficit analytics are computed for ROM/functional movements only (posture readings are absolute values, not excursions).",
   "entries": [
     { "movementId": "neck_flexion_extension", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 60] },
+    { "movementId": "neck_flexion_extension", "sex": "any", "ageMin": 65, "ageMax": 120, "rom": [0, 50] },
+    { "movementId": "neck_lateral_flexion", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 45] },
+    { "movementId": "neck_lateral_flexion", "sex": "any", "ageMin": 65, "ageMax": 120, "rom": [0, 35] },
+    { "movementId": "neck_rotation", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 80] },
+    { "movementId": "neck_rotation", "sex": "any", "ageMin": 65, "ageMax": 120, "rom": [0, 70] },
+    { "movementId": "neck_forward_head_cva", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [50, 60] },
+
     { "movementId": "shoulder_flexion", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 180] },
     { "movementId": "shoulder_flexion", "sex": "any", "ageMin": 65, "ageMax": 120, "rom": [0, 165] },
+    { "movementId": "shoulder_abduction", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 180] },
+    { "movementId": "shoulder_abduction", "sex": "any", "ageMin": 65, "ageMax": 120, "rom": [0, 165] },
+    { "movementId": "shoulder_extension", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 60] },
+    { "movementId": "shoulder_extension", "sex": "any", "ageMin": 65, "ageMax": 120, "rom": [0, 50] },
+    { "movementId": "shoulder_adduction", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 45] },
+    { "movementId": "shoulder_horizontal_abduction_adduction", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 135] },
+    { "movementId": "shoulder_internal_external_rotation", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 90] },
+    { "movementId": "shoulder_internal_external_rotation", "sex": "any", "ageMin": 65, "ageMax": 120, "rom": [0, 80] },
+
     { "movementId": "elbow_flexion_extension", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 150] },
-    { "movementId": "knee_flexion_extension", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 135] }
+    { "movementId": "elbow_flexion_extension", "sex": "female", "ageMin": 0, "ageMax": 120, "rom": [0, 155] },
+    { "movementId": "wrist_flexion_extension", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 80] },
+    { "movementId": "wrist_flexion_extension", "sex": "any", "ageMin": 65, "ageMax": 120, "rom": [0, 70] },
+    { "movementId": "wrist_radial_ulnar_deviation", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 30] },
+
+    { "movementId": "trunk_flexion", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 80] },
+    { "movementId": "trunk_flexion", "sex": "any", "ageMin": 65, "ageMax": 120, "rom": [0, 70] },
+    { "movementId": "trunk_extension", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 30] },
+    { "movementId": "trunk_extension", "sex": "any", "ageMin": 65, "ageMax": 120, "rom": [0, 20] },
+    { "movementId": "trunk_lateral_flexion", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 35] },
+    { "movementId": "trunk_lateral_flexion", "sex": "any", "ageMin": 65, "ageMax": 120, "rom": [0, 25] },
+    { "movementId": "trunk_rotation", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 45] },
+    { "movementId": "trunk_rotation", "sex": "any", "ageMin": 65, "ageMax": 120, "rom": [0, 35] },
+
+    { "movementId": "hip_flexion", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 120] },
+    { "movementId": "hip_flexion", "sex": "any", "ageMin": 65, "ageMax": 120, "rom": [0, 110] },
+    { "movementId": "hip_extension", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 30] },
+    { "movementId": "hip_extension", "sex": "any", "ageMin": 65, "ageMax": 120, "rom": [0, 20] },
+    { "movementId": "hip_abduction", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 45] },
+    { "movementId": "hip_abduction", "sex": "any", "ageMin": 65, "ageMax": 120, "rom": [0, 35] },
+    { "movementId": "hip_adduction", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 30] },
+    { "movementId": "hip_internal_external_rotation", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 45] },
+    { "movementId": "hip_internal_external_rotation", "sex": "any", "ageMin": 65, "ageMax": 120, "rom": [0, 35] },
+
+    { "movementId": "knee_flexion_extension", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 135] },
+    { "movementId": "knee_flexion_extension", "sex": "female", "ageMin": 0, "ageMax": 120, "rom": [0, 140] },
+    { "movementId": "knee_flexion_extension", "sex": "any", "ageMin": 65, "ageMax": 120, "rom": [0, 130] },
+
+    { "movementId": "ankle_dorsi_plantarflexion", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 50] },
+    { "movementId": "ankle_dorsi_plantarflexion", "sex": "any", "ageMin": 65, "ageMax": 120, "rom": [0, 45] },
+    { "movementId": "ankle_inversion_eversion", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 35] },
+
+    { "movementId": "posture_shoulder_level", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 2] },
+    { "movementId": "posture_pelvic_tilt", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 5] },
+    { "movementId": "posture_sagittal_profile", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [50, 60] },
+    { "movementId": "posture_frontal", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 3] },
+
+    { "movementId": "squat_depth_symmetry", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 120] },
+    { "movementId": "squat_depth_symmetry", "sex": "any", "ageMin": 65, "ageMax": 120, "rom": [0, 100] },
+    { "movementId": "sit_to_stand", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 90] },
+    { "movementId": "single_leg_balance", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 3] },
+    { "movementId": "trendelenburg", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 5] },
+    { "movementId": "overhead_squat_screen", "sex": "any", "ageMin": 0, "ageMax": 120, "rom": [0, 120] }
   ]
 }

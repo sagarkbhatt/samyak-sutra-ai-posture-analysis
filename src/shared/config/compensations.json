@@ -1,9 +1,10 @@
 {
-  "_note": "Compensation detection rules (Part D-analytics). metric names are implemented in src/engine/analytics/compensation.ts; a rule fires when |metric| exceeds thresholdDeg during a capture. WS3 owns the full set.",
+  "_note": "Compensation detection rules (Part D-analytics). metric names are implemented in src/engine/analytics/compensation.ts; a rule fires when |metric| exceeds thresholdDeg during a capture. Thresholds are common literature defaults — tune to your clinic's norms.",
+  "_metric_meaning": "trunk_lean_deg = lateral lean of the shoulder-mid→hip-mid line from vertical. trunk_rotation_deg = transverse-plane twist of the shoulder line vs the hip line. pelvic_hike_deg / pelvic_drop_deg = signed hip-line tilt from horizontal (hike: + = moving-side hip higher; drop: + = contralateral hip lower on the stance leg — same geometry, opposite clinical reading). shoulder_hike_deg = signed shoulder-line tilt (+ = moving-side shoulder elevated). knee_valgus_deg = frontal-plane thigh-on-shank deviation (+ = knee collapsed medially).",
   "rules": [
     {
       "id": "trunk_lean_during_abduction",
-      "movementIds": ["shoulder_abduction"],
+      "movementIds": ["shoulder_abduction", "shoulder_adduction"],
       "label": "Trunk lean toward opposite side",
       "metric": "trunk_lean_deg",
       "thresholdDeg": 8
@@ -17,10 +18,49 @@
     },
     {
       "id": "pelvic_hike_during_hip_flexion",
-      "movementIds": ["hip_flexion"],
+      "movementIds": ["hip_flexion", "hip_abduction"],
       "label": "Pelvic hike on the moving side",
       "metric": "pelvic_hike_deg",
       "thresholdDeg": 6
+    },
+    {
+      "id": "trunk_rotation_compensation",
+      "movementIds": [
+        "neck_rotation",
+        "shoulder_horizontal_abduction_adduction",
+        "shoulder_internal_external_rotation"
+      ],
+      "label": "Trunk rotation substituting for the joint",
+      "metric": "trunk_rotation_deg",
+      "thresholdDeg": 10
+    },
+    {
+      "id": "trunk_lean_during_squat",
+      "movementIds": ["squat_depth_symmetry", "overhead_squat_screen", "sit_to_stand"],
+      "label": "Excessive forward/lateral trunk lean",
+      "metric": "trunk_lean_deg",
+      "thresholdDeg": 12
+    },
+    {
+      "id": "knee_valgus_during_squat",
+      "movementIds": ["squat_depth_symmetry", "overhead_squat_screen"],
+      "label": "Knee valgus collapse (knees caving in)",
+      "metric": "knee_valgus_deg",
+      "thresholdDeg": 10
+    },
+    {
+      "id": "pelvic_drop_on_stance_leg",
+      "movementIds": ["single_leg_balance", "trendelenburg"],
+      "label": "Contralateral pelvic drop (positive Trendelenburg)",
+      "metric": "pelvic_drop_deg",
+      "thresholdDeg": 5
+    },
+    {
+      "id": "trunk_lean_on_stance_leg",
+      "movementIds": ["single_leg_balance", "trendelenburg"],
+      "label": "Compensatory trunk lean over the stance leg",
+      "metric": "trunk_lean_deg",
+      "thresholdDeg": 8
     }
   ]
 }

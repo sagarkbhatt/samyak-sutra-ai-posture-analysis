@@ -1,5 +1,5 @@
 {
-  "_note": "Named assessment batteries (Part C). side: 'both' = bilateral flow (left then right, auto-paired for asymmetry). WS3 owns the full set; this is a seed exercising the schema.",
+  "_note": "Named assessment batteries (Part C). side: 'both' = bilateral flow (left then right, auto-paired for asymmetry); 'center' = non-lateral movement. Steps run in order with guided auto-advance. Fully editable by the clinical side.",
   "protocols": [
     {
       "id": "cervical_screen",
@@ -10,6 +10,56 @@
         { "movementId": "neck_lateral_flexion", "side": "both" },
         { "movementId": "neck_rotation", "side": "both" },
         { "movementId": "neck_forward_head_cva", "side": "center" }
+      ]
+    },
+    {
+      "id": "shoulder_workup",
+      "label": "Shoulder work-up",
+      "description": "Full shoulder ROM battery: elevation, adduction, horizontal sweep and rotation, both sides, with asymmetry pairing.",
+      "steps": [
+        { "movementId": "shoulder_flexion", "side": "both" },
+        { "movementId": "shoulder_extension", "side": "both" },
+        { "movementId": "shoulder_abduction", "side": "both" },
+        { "movementId": "shoulder_adduction", "side": "both" },
+        { "movementId": "shoulder_horizontal_abduction_adduction", "side": "both" },
+        { "movementId": "shoulder_internal_external_rotation", "side": "both" }
+      ]
+    },
+    {
+      "id": "lower_limb_rom",
+      "label": "Lower-limb ROM",
+      "description": "Hip, knee and ankle range-of-motion battery, both sides, with asymmetry pairing.",
+      "steps": [
+        { "movementId": "hip_flexion", "side": "both" },
+        { "movementId": "hip_extension", "side": "both" },
+        { "movementId": "hip_abduction", "side": "both" },
+        { "movementId": "hip_adduction", "side": "both" },
+        { "movementId": "hip_internal_external_rotation", "side": "both" },
+        { "movementId": "knee_flexion_extension", "side": "both" },
+        { "movementId": "ankle_dorsi_plantarflexion", "side": "both" },
+        { "movementId": "ankle_inversion_eversion", "side": "both" }
+      ]
+    },
+    {
+      "id": "posture_screen",
+      "label": "Posture screen",
+      "description": "Static posture: sagittal profile (forward head, protraction, kyphosis/lordosis proxies) + frontal alignment (shoulder level, pelvic obliquity, head tilt, lateral spine).",
+      "steps": [
+        { "movementId": "posture_sagittal_profile", "side": "center" },
+        { "movementId": "posture_frontal", "side": "center" },
+        { "movementId": "neck_forward_head_cva", "side": "center" }
+      ]
+    },
+    {
+      "id": "functional_screen",
+      "label": "Functional screen",
+      "description": "Whole-body functional battery: squat, sit-to-stand, single-leg balance, Trendelenburg and overhead squat screen.",
+      "steps": [
+        { "movementId": "squat_depth_symmetry", "side": "center" },
+        { "movementId": "sit_to_stand", "side": "center" },
+        { "movementId": "single_leg_balance", "side": "both" },
+        { "movementId": "trendelenburg", "side": "both" },
+        { "movementId": "overhead_squat_screen", "side": "center" }
       ]
     }
   ]

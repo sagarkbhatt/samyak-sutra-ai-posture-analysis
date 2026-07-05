@@ -80,18 +80,21 @@ export function RegionMovementSelector({
         <div className="rms-movements" role="listbox" aria-label="Movement">
           {movements.map((m) => {
             const active = activeMovement?.id === m.id
+            const coarse = m.reliability === 'coarse'
             return (
               <button
                 key={m.id}
                 role="option"
                 aria-selected={active}
-                className={`rms-move${active ? ' is-active' : ''}`}
+                className={`rms-move${active ? ' is-active' : ''}${coarse ? ' is-coarse' : ''}`}
                 disabled={disabled}
+                title={coarse ? 'Coarse: directionally useful, not goniometric (depth-limited)' : undefined}
                 onClick={() => pickMovement(m)}
               >
                 <span className="rms-move-label">{m.label}</span>
                 <span className="rms-move-meta">
                   {m.kind === 'posture' && <span className="chip chip-muted">Static</span>}
+                  {m.kind === 'functional' && <span className="chip chip-functional">Functional</span>}
                   <span className={`chip chip-${m.reliability}`}>{m.reliability}</span>
                 </span>
               </button>

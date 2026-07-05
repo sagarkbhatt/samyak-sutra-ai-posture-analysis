@@ -1,6 +1,9 @@
 {
-  "_note": "D2 movement list. targetRom values are standard clinical AAOS/AMA range-of-motion norms (degrees) used as comparison targets, NOT precision goniometry. Joint landmark indices follow MediaPipe BlazePose (see PoseLandmark enum in src/shared/types.ts). Fully editable by the clinical side — see CONFIG.md. Restart (dev) or rebuild the app to apply changes.",
+  "_note": "D2 movement list — V2 full catalogue (PLAN-v2-full-app.md Movement Catalogue). targetRom values are standard clinical AAOS/AMA range-of-motion norms (degrees) used as comparison targets, NOT precision goniometry. Joint landmark indices follow MediaPipe BlazePose (see PoseLandmark enum in src/shared/types.ts). Fully editable by the clinical side — see CONFIG.md. Restart (dev) or rebuild the app to apply changes.",
   "_targetRom_meaning": "[min, max] expected clinical ROM for the movement. Shown in the summary as 'Target min to max'. Adjust per your clinic's norms (D3-driven).",
+  "_measure_meaning": "Optional named measurement strategy registered in src/engine/pose/measures.ts. Movements with a 'metrics' array name a multi-metric ScanFn; all others with 'measure' name a single-value MeasureFn. Movements without 'measure' use the default joint-triple primaryAngle.",
+  "_region_mapping": "The Region union is frozen (types.ts), so wrist movements live under 'elbow' (forearm/wrist group) and functional whole-body tests under their primary joint (squat/overhead-squat → knee; sit-to-stand/balance/Trendelenburg → hip).",
+  "_reliability_meaning": "Honest monocular single-camera reliability per the V2 plan tables. 'coarse' = directionally useful but not goniometric (depth-limited); such readings grey out unless the view is good.",
   "movements": [
     {
       "id": "neck_flexion_extension",
@@ -41,11 +44,12 @@
       "kind": "rom",
       "instruction": "Please face the camera and slowly turn your head to look over each shoulder, keeping it level.",
       "targetRom": [0, 80],
-      "reliability": "medium",
+      "reliability": "low",
       "joints": {
         "left": { "vertex": 0, "a": 7, "b": 8 },
         "right": { "vertex": 0, "a": 8, "b": 7 }
-      }
+      },
+      "compensations": ["trunk_rotation_compensation"]
     },
     {
       "id": "neck_forward_head_cva",
@@ -58,7 +62,8 @@
       "instruction": "Please stand side-on to the camera in your normal relaxed posture and hold still while I take the reading.",
       "targetRom": [50, 60],
       "reliability": "high",
-      "joints": { "center": { "vertex": 11, "a": 7, "b": 23 } }
+      "joints": { "center": { "vertex": 11, "a": 7, "b": 23 } },
+      "measure": "cva"
     },
     {
       "id": "shoulder_flexion",
@@ -74,7 +79,8 @@
       "joints": {
         "left": { "vertex": 11, "a": 23, "b": 13 },
         "right": { "vertex": 12, "a": 24, "b": 14 }
-      }
+      },
+      "compensations": ["shoulder_hike_during_abduction"]
     },
     {
       "id": "shoulder_abduction",
@@ -90,7 +96,8 @@
       "joints": {
         "left": { "vertex": 11, "a": 23, "b": 13 },
         "right": { "vertex": 12, "a": 24, "b": 14 }
-      }
+      },
+      "compensations": ["trunk_lean_during_abduction", "shoulder_hike_during_abduction"]
     },
     {
       "id": "shoulder_extension",
@@ -109,6 +116,54 @@
       }
     },
     {
+      "id": "shoulder_adduction",
+      "region": "shoulder",
+      "label": "Adduction (cross-body)",
+      "plane": "frontal",
+      "requiredView": "front",
+      "sides": ["left", "right"],
+      "kind": "rom",
+      "instruction": "Please face the camera, full upper body in frame, and bring your straight arm across the front of your body toward the opposite hip.",
+      "targetRom": [0, 45],
+      "reliability": "medium",
+      "joints": {
+        "left": { "vertex": 11, "a": 23, "b": 13 },
+        "right": { "vertex": 12, "a": 24, "b": 14 }
+      },
+      "compensations": ["trunk_lean_during_abduction"]
+    },
+    {
+      "id": "shoulder_horizontal_abduction_adduction",
+      "region": "shoulder",
+      "label": "Horizontal abduction / adduction",
+      "plane": "transverse",
+      "requiredView": "front",
+      "altViews": ["angled"],
+      "sides": ["left", "right"],
+      "kind": "rom",
+      "instruction": "Please face the camera and raise your straight arm out to the side at shoulder height, then sweep it horizontally across your chest and back out.",
+      "targetRom": [0, 135],
+      "reliability": "low",
+      "joints": {},
+      "measure": "shoulder_horizontal",
+      "compensations": ["trunk_rotation_compensation"]
+    },
+    {
+      "id": "shoulder_internal_external_rotation",
+      "region": "shoulder",
+      "label": "Internal / external rotation (elbow at 90°)",
+      "plane": "transverse",
+      "requiredView": "front",
+      "sides": ["left", "right"],
+      "kind": "rom",
+      "instruction": "Please face the camera, keep your elbow tucked at your side and bent to ninety degrees, then swing your forearm outward away from your body, then inward across your stomach.",
+      "targetRom": [0, 90],
+      "reliability": "coarse",
+      "joints": {},
+      "measure": "shoulder_rotation_elbow90",
+      "compensations": ["trunk_rotation_compensation"]
+    },
+    {
       "id": "elbow_flexion_extension",
       "region": "elbow",
       "label": "Flexion / Extension",
@@ -123,6 +178,42 @@
         "left": { "vertex": 13, "a": 11, "b": 15 },
         "right": { "vertex": 14, "a": 12, "b": 16 }
       }
+    },
+    {
+      "id": "wrist_flexion_extension",
+      "region": "elbow",
+      "label": "Wrist flexion / extension",
+      "plane": "sagittal",
+      "requiredView": "side",
+      "sides": ["left", "right"],
+      "kind": "rom",
+      "instruction": "Please stand side-on with your forearm and hand clearly in frame, palm facing your body, and bend your hand down toward the inside of your wrist, then up and back.",
+      "targetRom": [0, 80],
+      "reliability": "coarse",
+      "joints": {
+        "left": { "vertex": 15, "a": 13, "b": 19 },
+        "right": { "vertex": 16, "a": 14, "b": 20 }
+      },
+      "measure": "wrist_flexion",
+      "_reliability_note": "Hand direction comes only from the wrist→index/pinky landmarks — coarse; the measured angle is total hand-on-forearm deviation in the instructed direction."
+    },
+    {
+      "id": "wrist_radial_ulnar_deviation",
+      "region": "elbow",
+      "label": "Wrist radial / ulnar deviation",
+      "plane": "frontal",
+      "requiredView": "front",
+      "sides": ["left", "right"],
+      "kind": "rom",
+      "instruction": "Please face the camera with your arm out in front and palm facing the camera, and tilt your hand sideways toward the thumb, then toward the little finger, keeping the forearm still.",
+      "targetRom": [0, 30],
+      "reliability": "coarse",
+      "joints": {
+        "left": { "vertex": 15, "a": 13, "b": 19 },
+        "right": { "vertex": 16, "a": 14, "b": 20 }
+      },
+      "measure": "wrist_deviation",
+      "_reliability_note": "Same wrist/index/pinky-based hand axis as wrist flexion — coarse; deviation direction per the instruction."
     },
     {
       "id": "trunk_flexion",
@@ -167,6 +258,20 @@
       }
     },
     {
+      "id": "trunk_rotation",
+      "region": "trunk",
+      "label": "Rotation",
+      "plane": "transverse",
+      "requiredView": "front",
+      "sides": ["left", "right"],
+      "kind": "rom",
+      "instruction": "Please face the camera, arms crossed over your chest, feet planted, and slowly twist your shoulders to each side while keeping your hips facing forward.",
+      "targetRom": [0, 45],
+      "reliability": "low",
+      "joints": {},
+      "measure": "trunk_rotation"
+    },
+    {
       "id": "hip_flexion",
       "region": "hip",
       "label": "Flexion",
@@ -176,6 +281,23 @@
       "kind": "rom",
       "instruction": "Please stand side-on, full body in frame, holding support, and lift your knee up toward your chest.",
       "targetRom": [0, 120],
+      "reliability": "medium",
+      "joints": {
+        "left": { "vertex": 23, "a": 11, "b": 25 },
+        "right": { "vertex": 24, "a": 12, "b": 26 }
+      },
+      "compensations": ["pelvic_hike_during_hip_flexion"]
+    },
+    {
+      "id": "hip_extension",
+      "region": "hip",
+      "label": "Extension",
+      "plane": "sagittal",
+      "requiredView": "side",
+      "sides": ["left", "right"],
+      "kind": "rom",
+      "instruction": "Please stand side-on, full body in frame, holding support, and move your straight leg backward behind you without leaning forward.",
+      "targetRom": [0, 30],
       "reliability": "medium",
       "joints": {
         "left": { "vertex": 23, "a": 11, "b": 25 },
@@ -196,7 +318,38 @@
       "joints": {
         "left": { "vertex": 23, "a": 24, "b": 25 },
         "right": { "vertex": 24, "a": 23, "b": 26 }
+      },
+      "compensations": ["pelvic_hike_during_hip_flexion"]
+    },
+    {
+      "id": "hip_adduction",
+      "region": "hip",
+      "label": "Adduction",
+      "plane": "frontal",
+      "requiredView": "front",
+      "sides": ["left", "right"],
+      "kind": "rom",
+      "instruction": "Please face the camera, full body in frame, holding support, and move your straight leg across in front of the other leg.",
+      "targetRom": [0, 30],
+      "reliability": "medium",
+      "joints": {
+        "left": { "vertex": 23, "a": 24, "b": 25 },
+        "right": { "vertex": 24, "a": 23, "b": 26 }
       }
+    },
+    {
+      "id": "hip_internal_external_rotation",
+      "region": "hip",
+      "label": "Internal / external rotation (seated)",
+      "plane": "transverse",
+      "requiredView": "front",
+      "sides": ["left", "right"],
+      "kind": "rom",
+      "instruction": "Please sit facing the camera on a chair or table edge with your knee bent at ninety degrees and the lower leg hanging free, and swing your foot inward and then outward while the knee stays still.",
+      "targetRom": [0, 45],
+      "reliability": "low",
+      "joints": {},
+      "measure": "hip_rotation_seated"
     },
     {
       "id": "knee_flexion_extension",
@@ -231,6 +384,21 @@
       }
     },
     {
+      "id": "ankle_inversion_eversion",
+      "region": "ankle",
+      "label": "Inversion / Eversion",
+      "plane": "frontal",
+      "requiredView": "front",
+      "sides": ["left", "right"],
+      "kind": "rom",
+      "instruction": "Please sit facing the camera with your foot in frame and off the floor, and tilt the sole of your foot inward toward the other leg, then outward.",
+      "targetRom": [0, 35],
+      "reliability": "coarse",
+      "joints": {},
+      "measure": "ankle_inversion_eversion",
+      "_reliability_note": "Only heel and foot-index landmarks exist for the foot — the measure is the mediolateral swing of the foot's long axis, a coarse inversion/eversion proxy."
+    },
+    {
       "id": "posture_shoulder_level",
       "region": "posture",
       "label": "Shoulder level / tilt",
@@ -255,6 +423,117 @@
       "targetRom": [0, 0],
       "reliability": "low",
       "joints": { "center": { "vertex": 23, "a": 24, "b": 23 } }
+    },
+    {
+      "id": "posture_sagittal_profile",
+      "region": "posture",
+      "label": "Sagittal posture profile",
+      "plane": "sagittal",
+      "requiredView": "side",
+      "sides": [],
+      "kind": "posture",
+      "instruction": "Please stand side-on to the camera, whole body in frame, in your normal relaxed posture, and hold still while I take the readings.",
+      "targetRom": [50, 60],
+      "reliability": "medium",
+      "joints": {},
+      "measure": "sagittal_profile",
+      "metrics": ["cva", "protraction", "kyphosis_proxy", "lordosis_proxy"],
+      "_metrics_note": "cva = craniovertebral angle (deg; below ~50 flags forward head). protraction = rounded-shoulder proxy (deg the shoulder sits forward of the ear→hip line). kyphosis_proxy = forward trunk inclination from vertical (deg). lordosis_proxy = trunk-on-thigh sagittal deviation from neutral (deg). Proxies — BlazePose has no spine points."
+    },
+    {
+      "id": "posture_frontal",
+      "region": "posture",
+      "label": "Frontal posture",
+      "plane": "frontal",
+      "requiredView": "front",
+      "sides": [],
+      "kind": "posture",
+      "instruction": "Please face the camera, whole body in frame, in your normal relaxed standing posture, and hold still while I take the readings.",
+      "targetRom": [0, 3],
+      "reliability": "high",
+      "joints": {},
+      "measure": "frontal_posture",
+      "metrics": ["shoulder_level", "pelvic_obliquity", "head_tilt", "lateral_spine"],
+      "_metrics_note": "shoulder_level / pelvic_obliquity / head_tilt = line tilts from horizontal (deg). lateral_spine = lateral deviation of the mid-shoulder→mid-hip midline from vertical (deg) — scoliosis screen proxy only."
+    },
+    {
+      "id": "squat_depth_symmetry",
+      "region": "knee",
+      "label": "Squat depth & symmetry",
+      "plane": "sagittal",
+      "requiredView": "side",
+      "altViews": ["angled"],
+      "sides": [],
+      "kind": "functional",
+      "instruction": "Please stand side-on, whole body in frame, feet shoulder-width apart, and squat down as deep as comfortable, then stand back up. Repeat three times.",
+      "targetRom": [0, 120],
+      "reliability": "medium",
+      "joints": {},
+      "measure": "squat_knee_angle",
+      "compensations": ["knee_valgus_during_squat", "trunk_lean_during_squat"]
+    },
+    {
+      "id": "sit_to_stand",
+      "region": "hip",
+      "label": "Sit-to-stand",
+      "plane": "sagittal",
+      "requiredView": "side",
+      "sides": [],
+      "kind": "functional",
+      "instruction": "Please place a chair side-on to the camera, sit with arms crossed over your chest, then stand fully up and sit back down. Repeat five times.",
+      "targetRom": [0, 90],
+      "reliability": "medium",
+      "joints": {},
+      "measure": "sts_hip_angle",
+      "compensations": ["trunk_lean_during_squat"]
+    },
+    {
+      "id": "single_leg_balance",
+      "region": "hip",
+      "label": "Single-leg stance / balance",
+      "plane": "frontal",
+      "requiredView": "front",
+      "sides": ["left", "right"],
+      "kind": "functional",
+      "instruction": "Please face the camera, whole body in frame, hands on hips, lift the other foot off the floor and balance on the chosen leg for as long as you can.",
+      "targetRom": [0, 3],
+      "reliability": "medium",
+      "joints": {},
+      "measure": "balance_sway",
+      "compensations": ["pelvic_drop_on_stance_leg", "trunk_lean_on_stance_leg"],
+      "_targetRom_note": "Postural sway = pelvic-centre inclination over the stance ankle (deg); smaller is better — above ~3 deg suggests impaired balance."
+    },
+    {
+      "id": "trendelenburg",
+      "region": "hip",
+      "label": "Trendelenburg",
+      "plane": "frontal",
+      "requiredView": "front",
+      "sides": ["left", "right"],
+      "kind": "functional",
+      "instruction": "Please face the camera, hands on hips, stand on the chosen leg and lift the other foot just off the floor, then hold for ten seconds.",
+      "targetRom": [0, 5],
+      "reliability": "medium",
+      "joints": {},
+      "measure": "pelvic_drop",
+      "compensations": ["pelvic_drop_on_stance_leg", "trunk_lean_on_stance_leg"],
+      "_targetRom_note": "Contralateral pelvic drop in degrees — a drop beyond ~5 deg on the stance leg is a positive Trendelenburg sign."
+    },
+    {
+      "id": "overhead_squat_screen",
+      "region": "knee",
+      "label": "Overhead squat screen",
+      "plane": "frontal",
+      "requiredView": "front",
+      "altViews": ["side", "angled"],
+      "sides": [],
+      "kind": "functional",
+      "instruction": "Please face the camera, whole body in frame, raise both arms straight overhead, and squat down as deep as you can keeping the arms up and heels down. Repeat three times.",
+      "targetRom": [0, 120],
+      "reliability": "medium",
+      "joints": {},
+      "measure": "squat_knee_angle",
+      "compensations": ["knee_valgus_during_squat", "trunk_lean_during_squat"]
     }
   ]
 }

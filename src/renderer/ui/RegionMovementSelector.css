@@ -30,11 +30,15 @@
   border-color: var(--teal);
 }
 
-/* Movement list */
+/* Movement list — scrolls internally so the V2 catalogue (25+ movements)
+   never pushes the side control / instruction banner out of reach. */
 .rms-movements {
   display: flex;
   flex-direction: column;
   gap: var(--s2);
+  max-height: 42vh;
+  overflow-y: auto;
+  padding-right: 2px;
 }
 .rms-move {
   display: flex;
@@ -58,6 +62,18 @@
 }
 .rms-move-label { font-size: var(--text-sm); font-weight: 600; color: var(--gray-800); }
 .rms-move-meta { margin-left: auto; display: flex; gap: var(--s1); align-items: center; }
+
+/* V2: 'coarse' reliability — greyed row + dashed chip (directional only). */
+.rms-move.is-coarse { background: var(--gray-100); }
+.rms-move.is-coarse .rms-move-label { color: var(--gray-500); font-weight: 500; }
+.chip-coarse {
+  background: var(--gray-100);
+  color: var(--gray-500);
+  border: 1px dashed var(--gray-300);
+}
+
+/* V2: 'functional' kind indicator (whole-body tests). */
+.chip-functional { background: var(--teal-bg); color: var(--teal-dark); }
 
 /* Segmented Left/Right/Bilateral control */
 .rms-seg {

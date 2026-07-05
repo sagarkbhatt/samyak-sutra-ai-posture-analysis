@@ -16,6 +16,11 @@ export interface ShellProps {
   panel?: ReactNode
   /** Central stage content (video + overlay). */
   stage: ReactNode
+  /* ---- V2 additive (all optional — V1 callers unchanged) ---- */
+  /** Active patient shown as a header chip beside the brand. */
+  patientName?: string | null
+  /** Header action slot (settings / calibration buttons), left of status. */
+  headerActions?: ReactNode
 }
 
 function permissionChip(status: PermissionStatus): { cls: string; label: string } {
@@ -32,7 +37,15 @@ function permissionChip(status: PermissionStatus): { cls: string; label: string 
   }
 }
 
-export function Shell({ permission, live, liveLabel, panel, stage }: ShellProps): JSX.Element {
+export function Shell({
+  permission,
+  live,
+  liveLabel,
+  panel,
+  stage,
+  patientName,
+  headerActions
+}: ShellProps): JSX.Element {
   const perm = permissionChip(permission)
   return (
     <div className="shell">
@@ -44,7 +57,13 @@ export function Shell({ permission, live, liveLabel, panel, stage }: ShellProps)
             <span className="shell-title-sub">AI Posture Analysis</span>
           </div>
         </div>
+        {patientName && (
+          <span className="chip chip-high shell-patient" title={`Active patient: ${patientName}`}>
+            {patientName}
+          </span>
+        )}
         <div className="shell-header-status">
+          {headerActions && <div className="shell-header-actions">{headerActions}</div>}
           <span className="chip chip-muted" aria-live="polite">
             <span className={`status-dot is-${live}`} aria-hidden />
             {liveLabel}
