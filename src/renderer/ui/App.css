@@ -80,3 +80,34 @@
 /* ---- Panel scaffolding ---- */
 .panel-block { display: flex; flex-direction: column; }
 .panel-divider { height: 1px; background: var(--gray-200); margin: var(--s1) 0; }
+
+/* ---- V2 header actions + calibration nudge ---- */
+.app-header-btn { font-size: var(--text-sm); padding: var(--s1) var(--s2); }
+.app-header-btn.is-warn { color: var(--warn, #b45309); border-color: var(--warn, #b45309); }
+.app-calib-nudge {
+  font-size: var(--text-sm);
+  color: var(--warn, #b45309);
+  border: 1px dashed var(--warn, #b45309);
+  text-align: left;
+  margin-bottom: var(--s2);
+}
+
+/* ---- V2 modal scrim (settings / calibration) ---- */
+.app-modal-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: var(--s4);
+  background: rgba(15, 61, 61, 0.45);
+  backdrop-filter: blur(2px);
+}
+.app-modal-body {
+  max-width: min(720px, 92vw);
+  max-height: 88vh;
+  overflow: auto;
+  background: var(--surface, #fff);
+  border-radius: var(--radius-lg, 12px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}

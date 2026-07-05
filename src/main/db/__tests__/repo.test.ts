@@ -57,7 +57,6 @@ const fullObservation: Observation = {
   calibrated: true,
   note: 'Pain reported past 140°.',
   snapshot_path: '/tmp/snap-001.png',
-  protocol_id: 'shoulder_workup',
   metric_values: { cva: 48.2, shoulder_level: 2.1 }
 }
 

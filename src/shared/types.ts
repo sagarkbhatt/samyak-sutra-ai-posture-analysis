@@ -246,15 +246,13 @@ export interface Observation {
   note?: string
   /** Absolute path of a user-exported annotated snapshot, if any. */
   snapshot_path?: string | null
-  /** Protocol this observation was captured under, if any. */
-  protocol_id?: string | null
   /** Static posture scans: named metric values (deg) for multi-metric scans. */
   metric_values?: Record<string, number>
 }
 
 /* ============================================================
-   V2 CONTRACTS — patients, calibration, protocols, normative,
-   compensation, persistence. Additive; frozen at Phase 0.
+   V2 CONTRACTS — patients, calibration, normative, compensation,
+   persistence. Additive; frozen at Phase 0.
    ============================================================ */
 
 /* ---------- Patient & demographics ---------- */
@@ -321,21 +319,6 @@ export interface CalibrationState {
   /** True once the minimum (neutral) capture exists. Gates Start (skippable). */
   calibrated: boolean
   createdAt: number
-}
-
-/* ---------- Protocols (Part C) ---------- */
-
-export interface ProtocolStep {
-  movementId: string
-  /** 'both' = bilateral flow: left then right, auto-paired. */
-  side: Side | 'center' | 'both'
-}
-
-export interface Protocol {
-  id: string
-  label: string
-  description: string
-  steps: ProtocolStep[]
 }
 
 /* ---------- Normative & compensation config (Part D-analytics) ---------- */

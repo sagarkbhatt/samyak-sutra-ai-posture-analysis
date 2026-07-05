@@ -8,8 +8,7 @@
    dedupes/replaces per movement) with the explicit multi-capture
    workflow: appendObservation NEVER dedupes (pre/post, best-of-3),
    observations can be deleted / reordered / annotated, and the store
-   owns the active patient, the session calibration and the live
-   protocol run ('both' steps visit left then right, auto-paired).
+   owns the active patient and the session calibration.
    The reducer is pure (unit-tested in __tests__/sessionStore.test.ts).
    ============================================================ */
 import React, {
@@ -23,18 +22,15 @@ import type {
   CalibrationState,
   Observation,
   PatientRecord,
-  Protocol,
-  ProtocolStep,
   SessionState
 } from '../../shared/types'
-import type { ProtocolRun, SessionApiV2 } from '../../shared/ui-contracts'
+import type { SessionApiV2 } from '../../shared/ui-contracts'
 
 /** Full reducer state: the V1 session slice + the V2 workflow slices. */
 export interface SessionStoreState {
   session: SessionState
   patient: PatientRecord | null
   calibration: CalibrationState | null
-  protocolRun: ProtocolRun | null
 }
 
 const initialSession: SessionState = {
@@ -49,8 +45,7 @@ const initialSession: SessionState = {
 export const initialStoreState: SessionStoreState = {
   session: initialSession,
   patient: null,
-  calibration: null,
-  protocolRun: null
+  calibration: null
 }
 
 export type SessionAction =
@@ -68,9 +63,6 @@ export type SessionAction =
   | { type: 'setPatientRef'; ref: string }
   | { type: 'setPatient'; patient: PatientRecord | null }
   | { type: 'setCalibration'; calibration: CalibrationState | null }
-  | { type: 'startProtocol'; protocol: Protocol }
-  | { type: 'advanceProtocol' }
-  | { type: 'stopProtocol' }
   | { type: 'reset' }
 
 /** Two observations describe the same movement instance when region+side+movement match. */
@@ -82,36 +74,6 @@ function computeDurationMin(startedAt: number | null): number {
   if (startedAt == null) return 0
   const ms = Date.now() - startedAt
   return Math.max(0, Math.round(ms / 60000))
-}
-
-/** The side a step starts measuring: 'both' begins with the left half. */
-function pendingSideFor(step: ProtocolStep): ProtocolRun['pendingSide'] {
-  return step.side === 'both' ? 'left' : step.side
-}
-
-/** Fresh run state for a protocol (immediately done when it has no steps). */
-function newProtocolRun(protocol: Protocol): ProtocolRun {
-  const first = protocol.steps[0]
-  if (!first) return { protocol, stepIndex: 0, pendingSide: null, done: true }
-  return { protocol, stepIndex: 0, pendingSide: pendingSideFor(first), done: false }
-}
-
-/**
- * One "measured, next" tick of the protocol runner:
- *  • a 'both' step pending 'left' flips to 'right' (bilateral flow, Part C.4);
- *  • otherwise move to the next step (its own pendingSide), or finish when
- *    we step past the last one (done = true, stepIndex past the end).
- */
-function advanceRun(run: ProtocolRun): ProtocolRun {
-  if (run.done) return run
-  const step = run.protocol.steps[run.stepIndex]
-  if (step && step.side === 'both' && run.pendingSide === 'left') {
-    return { ...run, pendingSide: 'right' }
-  }
-  const next = run.stepIndex + 1
-  const nextStep = run.protocol.steps[next]
-  if (!nextStep) return { ...run, stepIndex: next, pendingSide: null, done: true }
-  return { ...run, stepIndex: next, pendingSide: pendingSideFor(nextStep), done: false }
 }
 
 /** Pure helper applying a change to the session slice only. */
@@ -207,22 +169,11 @@ export function sessionReducer(
     case 'setCalibration':
       return { ...state, calibration: action.calibration }
 
-    case 'startProtocol':
-      return { ...state, protocolRun: newProtocolRun(action.protocol) }
-
-    case 'advanceProtocol':
-      return state.protocolRun
-        ? { ...state, protocolRun: advanceRun(state.protocolRun) }
-        : state
-
-    case 'stopProtocol':
-      return { ...state, protocolRun: null }
-
-    /* Reset clears the session + any running protocol. The active patient and
-       calibration survive — they belong to the consult, not to one session
-       recording, and the doctor re-picks/re-calibrates explicitly. */
+    /* Reset clears the session recording. The active patient and calibration
+       survive — they belong to the consult, not to one session recording, and
+       the doctor re-picks/re-calibrates explicitly. */
     case 'reset':
-      return { ...state, session: initialSession, protocolRun: null }
+      return { ...state, session: initialSession }
 
     default:
       return state
@@ -258,12 +209,7 @@ export function SessionProvider({ children }: { children: ReactNode }): React.Re
       setPatient: (patient) => dispatch({ type: 'setPatient', patient }),
 
       calibration: store.calibration,
-      setCalibration: (calibration) => dispatch({ type: 'setCalibration', calibration }),
-
-      protocolRun: store.protocolRun,
-      startProtocol: (protocol) => dispatch({ type: 'startProtocol', protocol }),
-      advanceProtocol: () => dispatch({ type: 'advanceProtocol' }),
-      stopProtocol: () => dispatch({ type: 'stopProtocol' })
+      setCalibration: (calibration) => dispatch({ type: 'setCalibration', calibration })
     }),
     [store]
   )

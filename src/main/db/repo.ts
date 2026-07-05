@@ -110,7 +110,6 @@ interface ObservationRow {
   calibrated: number | null
   note: string | null
   snapshot_path: string | null
-  protocol_id: string | null
   metric_values: string | null
   captured_at: number
 }
@@ -178,7 +177,6 @@ function rowToObservation(r: ObservationRow): ObservationRecord {
   if (r.calibrated !== null) rec.calibrated = r.calibrated === 1
   if (r.note !== null) rec.note = r.note
   if (r.snapshot_path !== null) rec.snapshot_path = r.snapshot_path
-  if (r.protocol_id !== null) rec.protocol_id = r.protocol_id
   if (r.metric_values !== null) {
     rec.metric_values = JSON.parse(r.metric_values) as Record<string, number>
   }
@@ -231,7 +229,6 @@ const OBS_FIELDS = [
   'calibrated',
   'note',
   'snapshot_path',
-  'protocol_id',
   'metric_values',
   'captured_at'
 ] as const satisfies readonly (keyof Observation)[]

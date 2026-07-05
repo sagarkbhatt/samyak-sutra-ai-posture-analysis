@@ -1,13 +1,12 @@
 /* Config integrity: every cross-reference in the V2 config JSON resolves —
-   measure/scan names against the engine registry, compensation rule ids,
-   protocol steps and normative coverage. Catches catalogue edits that would
-   silently break the capture loop. */
+   measure/scan names against the engine registry, compensation rule ids and
+   normative coverage. Catches catalogue edits that would silently break the
+   capture loop. */
 import { describe, it, expect } from 'vitest'
 import {
   COMPENSATION_RULES,
   MOVEMENTS,
   NORMATIVE,
-  PROTOCOLS,
   compensationsFor,
   findNormative
 } from '../../../shared/config/config'
@@ -109,29 +108,5 @@ describe('compensations.json', () => {
     expect(compensationsFor('shoulder_abduction').map((r) => r.id)).toContain(
       'trunk_lean_during_abduction'
     )
-  })
-})
-
-describe('protocols.json', () => {
-  it('defines the five plan batteries', () => {
-    const ids = PROTOCOLS.map((p) => p.id)
-    for (const expected of [
-      'cervical_screen',
-      'shoulder_workup',
-      'lower_limb_rom',
-      'posture_screen',
-      'functional_screen'
-    ]) {
-      expect(ids).toContain(expected)
-    }
-  })
-
-  it('every protocol step targets an existing movement', () => {
-    for (const p of PROTOCOLS) {
-      expect(p.steps.length).toBeGreaterThan(0)
-      for (const step of p.steps) {
-        expect(movementIds.has(step.movementId), `${p.id} → "${step.movementId}"`).toBe(true)
-      }
-    }
   })
 })

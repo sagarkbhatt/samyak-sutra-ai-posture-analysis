@@ -6,7 +6,6 @@ import type {
   CompensationRule,
   MovementDef,
   NormativeEntry,
-  Protocol,
   Region,
   Sex,
   Thresholds
@@ -14,7 +13,6 @@ import type {
 import movementsRaw from './movements.json'
 import thresholdsRaw from './thresholds.json'
 import normativeRaw from './normative.json'
-import protocolsRaw from './protocols.json'
 import compensationsRaw from './compensations.json'
 
 function validateMovement(m: unknown, i: number): MovementDef {
@@ -69,7 +67,7 @@ export const REGION_LABELS: Record<Region, string> = {
 }
 
 /* ============================================================
-   V2 config — normative bands, protocols, compensation rules.
+   V2 config — normative bands, compensation rules.
    ============================================================ */
 
 function requireKeys(obj: Record<string, unknown>, keys: string[], where: string): void {
@@ -85,15 +83,6 @@ export const NORMATIVE: NormativeEntry[] = (normativeRaw.entries as unknown[]).m
     throw new Error(`normative.json[${i}] rom must be [min,max]`)
   }
   return d as unknown as NormativeEntry
-})
-
-export const PROTOCOLS: Protocol[] = (protocolsRaw.protocols as unknown[]).map((p, i) => {
-  const d = p as Record<string, unknown>
-  requireKeys(d, ['id', 'label', 'steps'], `protocols.json[${i}]`)
-  if (!Array.isArray(d.steps) || (d.steps as unknown[]).length === 0) {
-    throw new Error(`protocols.json[${i}] steps must be a non-empty array`)
-  }
-  return d as unknown as Protocol
 })
 
 export const COMPENSATION_RULES: CompensationRule[] = (compensationsRaw.rules as unknown[]).map(
@@ -131,6 +120,3 @@ export function findNormative(
       a.ageMax - a.ageMin - (b.ageMax - b.ageMin)
   )[0]
 }
-
-export const getProtocol = (id: string): Protocol | undefined =>
-  PROTOCOLS.find((p) => p.id === id)

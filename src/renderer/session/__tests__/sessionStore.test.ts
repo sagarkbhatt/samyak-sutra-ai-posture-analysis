@@ -1,8 +1,7 @@
 /* Unit tests for the pure V2 session reducer (WS5, Plan Part C):
-   append vs log semantics, delete/reorder/note, patient + calibration,
-   and the protocol runner including 'both' (bilateral) step pairing. */
+   append vs log semantics, delete/reorder/note, patient + calibration. */
 import { describe, it, expect } from 'vitest'
-import type { CalibrationState, Observation, PatientRecord, Protocol } from '../../../shared/types'
+import type { CalibrationState, Observation, PatientRecord } from '../../../shared/types'
 import {
   initialStoreState,
   sessionReducer,
@@ -31,17 +30,6 @@ function obs(movement: string, side: Observation['side'], romMax = 90): Observat
 /** Run a sequence of actions from the initial state. */
 function run(...actions: SessionAction[]): SessionStoreState {
   return actions.reduce(sessionReducer, initialStoreState)
-}
-
-const protocol: Protocol = {
-  id: 'test_battery',
-  label: 'Test battery',
-  description: 'center step, then a bilateral step, then a right-only step',
-  steps: [
-    { movementId: 'neck_flexion_extension', side: 'center' },
-    { movementId: 'shoulder_abduction', side: 'both' },
-    { movementId: 'elbow_flexion_extension', side: 'right' }
-  ]
 }
 
 describe('sessionReducer — V1 semantics preserved', () => {
@@ -128,66 +116,17 @@ describe('sessionReducer — patient & calibration', () => {
     expect(s.patient).toBeNull()
   })
 
-  it('reset clears the session + protocol run but keeps patient/calibration', () => {
+  it('reset clears the session but keeps patient/calibration', () => {
     const s = run(
       { type: 'setPatient', patient },
       { type: 'setCalibration', calibration },
       { type: 'start' },
       { type: 'appendObservation', obs: obs('flexion', 'right') },
-      { type: 'startProtocol', protocol },
       { type: 'reset' }
     )
     expect(s.session.status).toBe('idle')
     expect(s.session.observations).toHaveLength(0)
-    expect(s.protocolRun).toBeNull()
     expect(s.patient).toBe(patient)
     expect(s.calibration).toBe(calibration)
-  })
-})
-
-describe('sessionReducer — protocol runner', () => {
-  it('startProtocol arms step 0 with its side', () => {
-    const s = run({ type: 'startProtocol', protocol })
-    expect(s.protocolRun).not.toBeNull()
-    expect(s.protocolRun?.stepIndex).toBe(0)
-    expect(s.protocolRun?.pendingSide).toBe('center')
-    expect(s.protocolRun?.done).toBe(false)
-  })
-
-  it("a 'both' step visits left then right before moving on", () => {
-    let s = run({ type: 'startProtocol', protocol }, { type: 'advanceProtocol' })
-    // Now on the 'both' step — left half first.
-    expect(s.protocolRun?.stepIndex).toBe(1)
-    expect(s.protocolRun?.pendingSide).toBe('left')
-
-    s = sessionReducer(s, { type: 'advanceProtocol' })
-    // Same step, right half.
-    expect(s.protocolRun?.stepIndex).toBe(1)
-    expect(s.protocolRun?.pendingSide).toBe('right')
-
-    s = sessionReducer(s, { type: 'advanceProtocol' })
-    // Past the pair → the right-only step.
-    expect(s.protocolRun?.stepIndex).toBe(2)
-    expect(s.protocolRun?.pendingSide).toBe('right')
-    expect(s.protocolRun?.done).toBe(false)
-  })
-
-  it('advancing past the last step finishes the run (and stays finished)', () => {
-    let s = run(
-      { type: 'startProtocol', protocol },
-      { type: 'advanceProtocol' }, // -> both/left
-      { type: 'advanceProtocol' }, // -> both/right
-      { type: 'advanceProtocol' }, // -> right-only step
-      { type: 'advanceProtocol' } // -> past the end
-    )
-    expect(s.protocolRun?.done).toBe(true)
-    expect(s.protocolRun?.pendingSide).toBeNull()
-    const after = sessionReducer(s, { type: 'advanceProtocol' })
-    expect(after.protocolRun).toEqual(s.protocolRun)
-  })
-
-  it('stopProtocol clears the run', () => {
-    const s = run({ type: 'startProtocol', protocol }, { type: 'stopProtocol' })
-    expect(s.protocolRun).toBeNull()
   })
 })

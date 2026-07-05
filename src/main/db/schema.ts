@@ -74,7 +74,6 @@ const v1: Migration = (db) => {
       calibrated         INTEGER,          -- boolean 0/1
       note               TEXT,
       snapshot_path      TEXT,
-      protocol_id        TEXT,
       metric_values      TEXT,             -- JSON Record<string, number>
       captured_at        INTEGER NOT NULL
     );

@@ -11,7 +11,6 @@ import type {
   Observation,
   PatientInput,
   PatientRecord,
-  Protocol,
   SessionState,
   Side,
   TrendPoint
@@ -105,16 +104,6 @@ export interface SessionApi {
 
 /* ---- WS5: session store V2 (explicit multi-capture workflow) ---- */
 
-/** Live protocol-runner state held by the session store. */
-export interface ProtocolRun {
-  protocol: Protocol
-  /** Index into protocol.steps; a 'both' step visits left then right. */
-  stepIndex: number
-  /** Pending half of a 'both' step: measure this side next. */
-  pendingSide: Side | 'center' | null
-  done: boolean
-}
-
 /**
  * V2 session surface. Unlike V1's logObservation (dedupe/replace), captures
  * APPEND — multiple observations per movement (pre/post, best-of-3).
@@ -133,12 +122,6 @@ export interface SessionApiV2 extends SessionApi {
   /** Session calibration (from the wizard). */
   calibration: CalibrationState | null
   setCalibration(cal: CalibrationState | null): void
-
-  /** Protocol runner. */
-  protocolRun: ProtocolRun | null
-  startProtocol(protocol: Protocol): void
-  advanceProtocol(): void
-  stopProtocol(): void
 }
 
 /* ---- WS5: workflow components ---- */
@@ -162,15 +145,6 @@ export interface ObservationListProps {
   onRemeasure(index: number): void
   /** Export an annotated snapshot for this observation (explicit). */
   onSnapshot?(index: number): void
-}
-
-/** Guided protocol flow (auto-advance batteries). */
-export interface ProtocolRunnerProps {
-  protocols: Protocol[]
-  run: ProtocolRun | null
-  onStart(protocol: Protocol): void
-  onAdvance(): void
-  onStop(): void
 }
 
 /* ---- WS6: calibration wizard / demographics / settings / report ---- */

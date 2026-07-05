@@ -6,7 +6,6 @@ export type { SessionStoreState, SessionAction } from './sessionStore'
 export { SummaryScreen } from './SummaryScreen'
 export { CaptureControl } from './CaptureControl'
 export { ObservationList } from './ObservationList'
-export { ProtocolRunner } from './ProtocolRunner'
 export {
   buildSummaryDoc,
   formatSummaryText,
